@@ -113,7 +113,7 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 .report-share{display:grid;gap:8px;margin:12px 0 0}
 .report-share button{width:100%;min-height:48px}
 .report-share .muted{margin:0}
-.report-demo-banner{border:1px solid #f5c790;background:#4a3b32;color:#ffe0bd;border-radius:10px;padding:12px;font-weight:750;margin:8px 0 12px}.report-demo-banner small{font-weight:400;display:block;margin-top:4px}</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 8.8</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Vis fredagsrapport</button><button id="reportLater" class="secondary">Vis senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+.report-demo-banner{border:1px solid #f5c790;background:#4a3b32;color:#ffe0bd;border-radius:10px;padding:12px;font-weight:750;margin:8px 0 12px}.report-demo-banner small{font-weight:400;display:block;margin-top:4px}</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 8.9</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Vis fredagsrapport</button><button id="reportLater" class="secondary">Vis senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:18.8095%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:79.7619%;--y:40.4762%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:68.3333%;--y:75.2381%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -454,8 +454,8 @@ function reportShareModel(c,start,end,demo=false){
   if(section.querySelector('#reportDate'))continue;
   const items=[],title=read(section.querySelector('.dash-heading,.report-kicker'));
   if(section.classList.contains('report-result')){
-   items.push({kind:'hero',label:read(section.querySelector('.report-caption')),value:read(section.querySelector('.report-big'))});
-   for(const box of section.querySelectorAll('.report-weight'))items.push({kind:'row',label:read(box.querySelector('span')),value:read(box.querySelector('strong'))});
+   items.push({kind:'hero',arrow:read(section.querySelector('.report-arrow')),label:read(section.querySelector('.report-caption')),value:read(section.querySelector('.report-big'))});
+   const weights=[...section.querySelectorAll('.report-weight')].map(box=>({label:read(box.querySelector('span')),value:read(box.querySelector('strong'))}));if(weights.length)items.push({kind:'weights',cards:weights,label:weights.map(w=>w.label+': '+w.value).join(' · ')});
    items.push({kind:'note',label:read(section.querySelector('.report-note'))});
   }else for(const el of section.children){
    if(el.classList.contains('dash-heading'))continue;
@@ -512,7 +512,8 @@ async function reportShareImage(model){
     const stacked=vw>usable*.42,ls=wrap(i.label,stacked?usable:Math.max(240,usable-vw-32),26),vs=stacked?wrap(v,usable,27,true):[v];
     lines.push({...i,ls,vs,stacked,h:Math.max(ls.length,stacked?0:vs.length)*34+(stacked?vs.length*35:0)+12});continue
    }
-   if(i.kind==='hero'){lines.push({...i,h:112});continue}
+   if(i.kind==='hero'){lines.push({...i,h:132});continue}
+   if(i.kind==='weights'){lines.push({...i,h:110});continue}
    const size=i.kind==='sub'?26:22,ls=wrap(i.label,usable,size,i.kind==='sub');lines.push({...i,ls,size,h:ls.length*(size+7)+9});
   }
   const h=pad*2+45+lines.reduce((a,i)=>a+i.h,0);
@@ -520,7 +521,8 @@ async function reportShareImage(model){
   box(left,y,W-left*2,h,b.title.includes('UKENS RESULTAT')?'#284b70':'#233f60');
   let yy=y+27;draw(b.title,x,yy+22,25,'#bfd5ea',true);yy+=45;
   for(const i of lines){
-   if(i.kind==='hero'){draw(i.label,x,yy+24,26,'#bfd5ea',true);draw(i.value,x,yy+79,52,'#a8d5f5',true)}
+   if(i.kind==='hero'){const cx=x+49,cy=yy+54;g.beginPath();g.arc(cx,cy,49,0,Math.PI*2);g.fillStyle='#142b49';g.fill();g.strokeStyle='#a8d5f5';g.lineWidth=3;g.stroke();g.save();g.textAlign='center';g.textBaseline='middle';draw(i.arrow||'—',cx,cy,54,'#a8d5f5',true);g.restore();draw(i.label,x+124,yy+30,26,'#bfd5ea',true);draw(i.value,x+124,yy+84,52,'#a8d5f5',true)}
+   else if(i.kind==='weights'){const gap=14,cw=(usable-gap*(i.cards.length-1))/i.cards.length;i.cards.forEach((w,j)=>{const xx=x+j*(cw+gap);box(xx,yy,cw,94,'#142b49');draw(w.label,xx+14,yy+28,22,'#bfd5ea');draw(w.value,xx+14,yy+68,34,'#f1f7ff',true)})}
    else if(i.kind==='row'){i.ls.forEach((l,j)=>draw(l,x,yy+25+j*34,26,'#f1f7ff'));if(i.stacked){i.vs.forEach((v,j)=>draw(v,x,yy+i.ls.length*34+25+j*35,27,'#f1f7ff',true))}else{fonts(27,true);draw(i.value,right-g.measureText(i.value).width,yy+25,27,'#f1f7ff',true)}}
    else if(i.kind==='bar'){box(x,yy+2,usable,11,'#142b49');if(i.value>0)box(x,yy+2,usable*i.value/100,11,i.current?'#a8d5f5':'#7194b5')}
    else if(i.kind==='chart'){box(x,yy,usable,i.h-16,'#142b49');drawChart(i.geometry,x,yy,usable,i.h-16)}
