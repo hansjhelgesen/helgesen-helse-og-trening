@@ -63,7 +63,7 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
  #home #homeMealSearch{min-height:56px}
  #home #quickvoice,#home #quickphoto,#home #repeatYesterday,#home #quickFavorites,#home #menu #moreOpen{min-height:52px;padding:8px 5px}
 }
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 7.2</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Vis fredagsrapport</button><button id="reportLater" class="secondary">Vis senere</button></div></section><section id="summary"></section><button type="button" class="home-register" id="homeMealSearch">🔍 Søk og registrer mat og drikke</button><div class="grid" style="margin-bottom:6px"><button id="quickvoice">🎙️ Fortell hva du spiste</button><button id="quickphoto">📷 Ta bilde av maten</button><button id="repeatYesterday" style="grid-column:1/-1">🔁 Spist samme som i går</button></div><button type="button" id="quickFavorites">⭐ Hurtigregistrering ›</button><div class="grid" id="menu"></div><p id="garminResult" role="status"></p></div><div id="page" hidden><button class="secondary" id="back">← Hovedside</button><h2 id="heading"></h2><div id="content"></div></div></div></main><script type="module">
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 7.3</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Vis fredagsrapport</button><button id="reportLater" class="secondary">Vis senere</button></div></section><section id="summary"></section><button type="button" class="home-register" id="homeMealSearch">🔍 Søk og registrer mat og drikke</button><div class="grid" style="margin-bottom:6px"><button id="quickvoice">🎙️ Fortell hva du spiste</button><button id="quickphoto">📷 Ta bilde av maten</button><button id="repeatYesterday" style="grid-column:1/-1">🔁 Spist samme som i går</button></div><button type="button" id="quickFavorites">⭐ Hurtigregistrering ›</button><div class="grid" id="menu"></div><p id="garminResult" role="status"></p></div><div id="page" hidden><button class="secondary" id="back">← Hovedside</button><h2 id="heading"></h2><div id="content"></div></div></div></main><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,collection,doc,onSnapshot,setDoc,deleteDoc,writeBatch,getDocsFromServer,getDocFromServer} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -108,33 +108,54 @@ const weights=combinedWeights();const w=weights.find(x=>x.date===start)||weights
 const wrap=body=>'<div class="forecast-part"><div style="display:flex;justify-content:space-between;gap:8px"><strong>Forventet vekt neste veiing</strong><span class="muted">'+days+(days===1?' dag':' dager')+' igjen</span></div>'+body+'</div>';
 if(!w)return wrap('<p class="muted">Registrer en veiing i denne perioden for å starte prognosen.</p>');
 const plan=energy();if(!plan?.target||!plan?.need)return wrap('<p class="muted">Legg inn energimål under Mine mål.</p>');const now=new Date(), fraction=(now.getHours()*60+now.getMinutes())/1440;
-const base=new Date(w.date+'T12:00:00'), period=Math.round((Date.parse(end)-Date.parse(w.date))/86400000);let balance=0, complete=0, missing=0, missingFood=0;
-for(let i=0;i<period;i++){const d=new Date(base);d.setDate(d.getDate()+i);const key=d.toLocaleDateString('sv-SE');if(key>today)break;
-const food=rows.filter(x=>x.type==='food'&&x.date===key);
-const g=garminData?.date===key?garminData:rows.find(x=>x.type==='garmin'&&x.date===key);
-let burn=g?.daily?.data?.totalKilocalories;if(typeof burn!=='number'||!Number.isFinite(burn)||burn<=0){missing++;burn=plan.need*(key===today?fraction:1)}
-if(!food.length){missingFood++;balance+=(plan.target-plan.need)*(key===today?fraction:1);if(key===today)break;complete++;continue;}
-if(key===today){balance+=Math.max((plan.target-plan.need)*fraction,food.reduce((a,x)=>a+num(x.kcal),0)-burn);break;}
-
-const b=food.reduce((a,x)=>a+num(x.kcal),0)-burn;balance+=Math.max(plan.target-plan.need,b);complete++;
+const base=new Date(w.date+'T12:00:00'), period=Math.round((Date.parse(end)-Date.parse(w.date))/86400000);
+const planned=plan.target-plan.need, minLogged=Math.max(1500,plan.need/Math.max(1,Number(settings.activity)||1)), limit=0.75*7700/7;
+let balance=0, measured=0, estimatedBurn=0, incomplete=0, limited=0;
+for(let i=0;i<period;i++){
+ const d=new Date(base);d.setDate(d.getDate()+i);const key=d.toLocaleDateString('sv-SE');
+ if(key>today){balance+=planned;continue}
+ const food=rows.filter(x=>x.type==='food'&&x.date===key);
+ const intake=food.reduce((a,x)=>a+num(x.kcal),0);
+ const g=garminData?.date===key?garminData:rows.find(x=>x.type==='garmin'&&x.date===key);
+ const actualBurn=g?.daily?.data?.totalKilocalories;
+ const hasBurn=typeof actualBurn==='number'&&Number.isFinite(actualBurn)&&actualBurn>0;
+ if(key===today){
+  // A live day is incomplete. Project the rest of the day rather than counting unlogged meals as zero.
+  const sufficient=food.length>0&&intake>=minLogged;
+  const projectedIntake=Math.max(sufficient?minLogged:plan.target,intake+plan.target*(1-fraction));
+  const projectedBurn=hasBurn?actualBurn+plan.need*(1-fraction):plan.need;
+  const raw=projectedIntake-projectedBurn;
+  const dayBalance=Math.max(sufficient?-limit:planned,raw);
+  if(sufficient&&raw<-limit)limited++;
+  balance+=dayBalance;
+  incomplete++;if(!hasBurn)estimatedBurn++;
+ }else if(!food.length||intake<minLogged){
+  // A missing or very low intake log cannot support an improved weight-loss forecast.
+  balance+=planned;incomplete++;
+ }else{
+  const raw=intake-(hasBurn?actualBurn:plan.need);
+  balance+=Math.max(-limit,raw);measured++;
+  if(raw<-limit)limited++;
+  if(!hasBurn)estimatedBurn++;
+ }
 }
-const remaining=Math.max(0,period-complete-fraction);
-const change=(balance+remaining*(plan.target-plan.need))/7700, predicted=Number(w.kg)+change;
+const change=balance/7700, predicted=Number(w.kg)+change, planPredicted=Number(w.kg)+period*planned/7700;
 const n=x=>x.toLocaleString('nb-NO',{minimumFractionDigits:2,maximumFractionDigits:2});
-return wrap('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><strong style="font-size:1.35em;color:#a8d5f5">'+n(predicted)+' kg</strong><strong style="color:'+(missingFood||missing?'#bfd5ea':balanceColor(change))+'">'+(change>0?'+':'')+n(change)+' kg</strong></div>'+(missingFood||missing?'<details class="muted"><summary>Foreløpig estimat – delvis basert på planen ›</summary>Planbasert estimat for '+missingFood+' dag(er) uten matlogg. Beregnet forbruk på '+missing+' dag(er). Prognosen forutsetter ikke null inntak og er begrenset til planlagt nedgang.</details>':''));
+return wrap('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><strong style="font-size:1.35em;color:#a8d5f5">'+n(predicted)+' kg</strong><strong style="color:#bfd5ea">'+(change>0?'+':'')+n(change)+' kg</strong></div><details class="muted"><summary>Foreløpig estimat – se beregning ›</summary><div>Planlagt vekt: '+n(planPredicted)+' kg</div><div>Startvekt: '+fmt(w.kg)+' kg ('+esc(w.date)+')</div><div>'+measured+' avsluttet(e) dag(er) med tilstrekkelig registrert inntak. '+incomplete+' ufullstendig(e) dag(er) beregnet helt eller delvis fra planen. '+estimatedBurn+' dag(er) med estimert forbruk.</div>'+(limited?'<div>Uvanlig store beregnede underskudd er begrenset i prognosen.</div>':'')+'<div>Dagens prognose justeres etter nye registreringer. Manglende eller svært lave matinntak gir ikke ekstra beregnet nedgang. Faktisk vekt kan avvike.</div></details>');
+
 }
 function goalForecast(){
 const w=combinedWeights()[0],target=Number(settings.target),plan=energy(),today=date();
 const wrap=body=>'<div class="forecast-part forecast-goal"><strong>Måloppnåelse</strong>'+body+'</div>';
 if(!w||!target||!plan?.target)return wrap('<div class="muted">Registrer vekt og mål først.</div>');
 const kg=Number(w.kg)-target;if(kg<=0)return wrap('<div>Målvekt nådd</div>');
-const planned=plan.need-plan.target;let sum=0,count=0;
-for(let i=1;i<=14;i++){const d=new Date(today+'T12:00:00');d.setDate(d.getDate()-i);const key=d.toLocaleDateString('sv-SE');const food=rows.filter(x=>x.type==='food'&&x.date===key);const g=rows.find(x=>x.type==='garmin'&&x.date===key);const burn=g?.daily?.data?.totalKilocalories;if(food.length&&typeof burn==='number'&&burn>0){sum+=burn-food.reduce((a,x)=>a+num(x.kcal),0);count++}}
+const planned=plan.need-plan.target, minLogged=Math.max(1500,plan.need/Math.max(1,Number(settings.activity)||1));let sum=0,count=0;
+for(let i=1;i<=14;i++){const d=new Date(today+'T12:00:00');d.setDate(d.getDate()-i);const key=d.toLocaleDateString('sv-SE');const food=rows.filter(x=>x.type==='food'&&x.date===key);const g=rows.find(x=>x.type==='garmin'&&x.date===key);const burn=g?.daily?.data?.totalKilocalories;const intake=food.reduce((a,x)=>a+num(x.kcal),0);if(food.length&&intake>=minLogged&&typeof burn==='number'&&burn>0){sum+=Math.min(825,burn-intake);count++}}
 const live=garminData?.date===today?garminData:rows.find(x=>x.type==='garmin'&&x.date===today);
 const burn=live?.daily?.data?.totalKilocalories,food=rows.filter(x=>x.type==='food'&&x.date===today).reduce((a,x)=>a+num(x.kcal),0);
 const now=new Date(),fraction=(now.getHours()*60+now.getMinutes())/1440;
 // Blend completed days with seven planned days; limit partial-day influence.
-const adjustment=rows.some(x=>x.type==='food'&&x.date===today)&&typeof burn==='number'&&burn>0?Math.max(-500,Math.min(500,burn-food-planned*fraction)):0;
+const adjustment=food>=minLogged&&typeof burn==='number'&&burn>0?Math.max(-500,Math.min(500,burn-food-planned*fraction)):0;
 const rate=Math.min(825,(sum+7*planned+adjustment)/(count+7));
 if(rate<=0)return wrap('<div class="muted">Ingen forventet måldato med nåværende energibalanse.</div>');
 const days=Math.ceil(kg*7700/rate);if(days>3650)return wrap('<div class="muted">Måldato for usikker til å beregne.</div>');
