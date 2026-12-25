@@ -113,7 +113,20 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 .report-share{display:grid;gap:8px;margin:12px 0 0}
 .report-share button{width:100%;min-height:48px}
 .report-share .muted{margin:0}
-.report-demo-banner{border:1px solid #f5c790;background:#4a3b32;color:#ffe0bd;border-radius:10px;padding:12px;font-weight:750;margin:8px 0 12px}.report-demo-banner small{font-weight:400;display:block;margin-top:4px}</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 9.0</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Vis fredagsrapport</button><button id="reportLater" class="secondary">Vis senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+.report-demo-banner{border:1px solid #f5c790;background:#4a3b32;color:#ffe0bd;border-radius:10px;padding:12px;font-weight:750;margin:8px 0 12px}.report-demo-banner small{font-weight:400;display:block;margin-top:4px}
+/* Version 9.1: keep the home wheel in view after a Friday weigh-in. */
+#home #reportNotice{margin:4px 0 5px;padding:5px 7px;border-radius:12px}
+#home #reportNotice>strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#home #reportNotice .line{gap:6px;flex-wrap:nowrap}
+#home #reportNotice button{min-height:40px;padding:7px 9px;font-size:13px;line-height:1.15}
+#home #reportOpen{flex:1;min-width:0}
+#home #reportLater{flex:none}
+#home #summary{padding:10px 12px;line-height:1.27;margin:5px 0 7px}
+#home #summary .summary-divider{margin-top:7px;padding-top:6px}
+#home #summary .dash-heading{margin:1px 0 3px}
+#home #summary .dash-line{margin:2px 0}
+#home #functionWheel{max-width:var(--home-wheel-max,420px)}
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 9.1</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:18.8095%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:79.7619%;--y:40.4762%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:68.3333%;--y:75.2381%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -238,6 +251,21 @@ function renderQuickFavorites(){const c=$('content');const fs=sorted('favorites'
 function openTodayFood(){show('food');todayOnly=true;$('heading').textContent='🍽️ Dagens mat og drikke';render();$('todayFoodList')?.scrollIntoView({block:'start'})}
 function weightChart(){const ws=combinedWeights().filter(x=>new Date(x.date+'T12:00:00').getDay()===5).reverse(),goal=Number(settings.target),vals=ws.map(x=>num(x.kg));if(goal>0)vals.push(goal);const lo=Math.min(...vals)-1,hi=Math.max(...vals)+1,y=v=>145-(v-lo)/(hi-lo)*125,x=i=>35+i*265/Math.max(1,ws.length-1);$('content').innerHTML='<section><strong>Fredagsveiinger mot målvekt</strong>'+(!ws.length?'<p>Ingen fredagsveiinger ennå.</p>':'<svg viewBox="0 0 330 175" width="100%">'+(goal>0?'<line x1="35" x2="300" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="#8cdbac" stroke-dasharray="4 4"/><text x="35" y="'+(y(goal)-5)+'" fill="#8cdbac" font-size="11">Mål '+fmt(goal)+' kg</text>':'')+'<polyline fill="none" stroke="#a8d5f5" stroke-width="2" points="'+ws.map((w,i)=>x(i)+','+y(num(w.kg))).join(' ')+'"/>'+ws.map((w,i)=>'<circle cx="'+x(i)+'" cy="'+y(num(w.kg))+'" r="3" fill="#a8d5f5"/>').join('')+'</svg>'+ws.slice().reverse().map(w=>'<div class="dash-line"><span>'+esc(w.date)+'</span><strong>'+fmt(w.kg)+' kg</strong></div>').join(''))+'</section>'}
 function foodSearch(form){const input=form.elements.name,el=document.createElement('div');input.parentElement.after(el);input.addEventListener('input',()=>{el.replaceChildren();const q=input.value.trim();if(q.length<2)return;const choices=mealChoices(q);for(const x of [...sorted('favorites').map(x=>({name:x.name,kcal:num(x.kcal)})),...sorted('food').map(x=>({name:x.name,kcal:foodUnit(x)}))]){if(String(x.name).toLowerCase().includes(q.toLowerCase())&&!choices.some(y=>y.name===x.name&&y.kcal===x.kcal))choices.push(x)}for(const x of choices){const b=document.createElement('button');b.type='button';b.className='secondary';b.style.cssText='display:block;width:100%;margin:5px 0;text-align:left';b.textContent=x.name+(x.kcal===null?'':' · ca. '+fmt(x.kcal)+' kcal');b.onclick=()=>{input.value=x.name;form.elements.kcal.value=x.kcal??'';form.elements.quantity.value=1;el.replaceChildren()};el.append(b)}})}
+
+function fitHomeWheel(){
+ const wheel=$('functionWheel');if(!wheel||$('home').hidden||$('app').hidden)return;
+ const view=window.innerHeight||document.documentElement.clientHeight;
+ const top=wheel.getBoundingClientRect().top+(window.scrollY||0);
+ const available=Math.floor(view-top-10);
+ wheel.style.setProperty('--home-wheel-max',Math.max(300,Math.min(420,available))+'px');
+}
+function scheduleHomeWheelFit(){requestAnimationFrame(fitHomeWheel)}
+window.addEventListener('resize',scheduleHomeWheelFit,{passive:true});
+$('summary').addEventListener('toggle',scheduleHomeWheelFit,true);
+if(typeof ResizeObserver==='function'){
+ const homeLayoutObserver=new ResizeObserver(scheduleHomeWheelFit);
+ homeLayoutObserver.observe($('summary'));homeLayoutObserver.observe($('reportNotice'));homeLayoutObserver.observe($('status'));
+}
 function summary(){
 quickFavorites();
 reportNotice();
@@ -251,7 +279,8 @@ const activeBurn=v.activeKilocalories;
 const extra=basal!==null&&typeof activeBurn==='number'&&Number.isFinite(activeBurn)&&activeBurn>=0?Math.max(0,Math.round(activeBurn-(need-basal))):null;
 const adjusted=target?target+(extra??0):null;
 const left=adjusted===null?null:adjusted-k;
-$('summary').innerHTML='<div class="muted">'+esc(date())+'</div><div class="dash-heading">⚖️ VEKT</div><div class="grid"><div>Nåværende vekt<br><strong id="weightChartOpen" role="button" tabindex="0" style="cursor:pointer;color:#a8d5f5">'+ (w?fmt(w.kg)+' kg':'–')+' ›</strong>'+(w?'<div class="muted">'+esc(w.source)+' · '+esc(w.date)+'</div>':'')+'</div><div>Målvekt<br><strong>'+(settings.target?fmt(settings.target)+' kg':'–')+'</strong></div></div><div class="summary-divider"><div class="dash-heading">🍽️ DAGENS KALORIER</div>'+ '<details id="calorieDetails"><summary style="cursor:pointer">Kalorimål <strong style="float:right">'+(adjusted===null?'–':fmt(adjusted)+' kcal')+' ›</strong></summary>'+goal('Kaloribehov iht. innstillinger',need,'activity')+goal('Kalorimål for nedgang',target,'loss')+line('Ekstra aktivitetsforbruk',extra===null?'–':'+'+fmt(extra)+' kcal')+'</details>'+'<button type="button" id="todayFoodOpen" class="summary-goal dash-line"><span>Spist</span><strong>'+(foodToday.length?fmt(k)+' kcal':'Ikke registrert')+' ›</strong></button>'+'<div class="dash-subdivider"></div><div class="dash-remaining'+(left!==null&&left<0?' over':'')+'">'+line(left!==null&&left<0?'Over kalorimålet':foodToday.length?'Igjen av kalorimål':'Igjen ifølge matlogg',left===null?'–':fmt(Math.abs(left))+' kcal')+'</div>'+(adjusted?'<div class="dash-progress"><div style="width:'+Math.max(0,Math.min(100,k/adjusted*100))+'%"></div></div>':'')+'</div>' +weekLine()+'<div class="summary-divider forecast-group"><div class="dash-heading">🎯 FORVENTET UTVIKLING</div>'+fridayForecast()+'</div>'
+$('summary').innerHTML='<div class="muted">'+esc(date())+'</div><div class="dash-heading">⚖️ VEKT</div><div class="grid"><div>Nåværende vekt<br><strong id="weightChartOpen" role="button" tabindex="0" style="cursor:pointer;color:#a8d5f5">'+ (w?fmt(w.kg)+' kg':'–')+' ›</strong>'+(w?'<div class="muted">'+esc(w.source)+' · '+esc(w.date)+'</div>':'')+'</div><div>Målvekt<br><strong>'+(settings.target?fmt(settings.target)+' kg':'–')+'</strong></div></div><div class="summary-divider"><div class="dash-heading">🍽️ DAGENS KALORIER</div>'+ '<details id="calorieDetails"><summary style="cursor:pointer">Kalorimål <strong style="float:right">'+(adjusted===null?'–':fmt(adjusted)+' kcal')+' ›</strong></summary>'+goal('Kaloribehov iht. innstillinger',need,'activity')+goal('Kalorimål for nedgang',target,'loss')+line('Ekstra aktivitetsforbruk',extra===null?'–':'+'+fmt(extra)+' kcal')+'</details>'+'<button type="button" id="todayFoodOpen" class="summary-goal dash-line"><span>Spist</span><strong>'+(foodToday.length?fmt(k)+' kcal':'Ikke registrert')+' ›</strong></button>'+'<div class="dash-subdivider"></div><div class="dash-remaining'+(left!==null&&left<0?' over':'')+'">'+line(left!==null&&left<0?'Over kalorimålet':foodToday.length?'Igjen av kalorimål':'Igjen ifølge matlogg',left===null?'–':fmt(Math.abs(left))+' kcal')+'</div>'+(adjusted?'<div class="dash-progress"><div style="width:'+Math.max(0,Math.min(100,k/adjusted*100))+'%"></div></div>':'')+'</div>' +weekLine()+'<div class="summary-divider forecast-group"><div class="dash-heading">🎯 FORVENTET UTVIKLING</div>'+fridayForecast()+'</div>';
+scheduleHomeWheelFit();
 }
 let fromMore=false,moreScroll=0;
 function syncPageNav(){
@@ -402,7 +431,7 @@ function reportFriday(){const d=date();return reportDay(d,-(new Date(d+'T12:00:0
 function reportDates(){return combinedWeights().filter(w=>new Date(w.date+'T12:00:00').getDay()===5&&w.date<=date()).map(w=>w.date)}
 let reportSelected='';
 function reportNotice(){const el=$('reportNotice');if(!el)return;const f=reportFriday();let seen=false;try{seen=localStorage.getItem('weeklyReportSeen')===f}catch{}el.hidden=seen||!reportDates().includes(f);if(!el.hidden)el.querySelector('strong').textContent='Ukens fredagsrapport er klar!'}
-function dismissReport(){try{localStorage.setItem('weeklyReportSeen',reportFriday())}catch{}$('reportNotice').hidden=true}
+function dismissReport(){try{localStorage.setItem('weeklyReportSeen',reportFriday())}catch{}$('reportNotice').hidden=true;scheduleHomeWheelFit()}
 function openReports(f=''){reportSelected=f;show('reports');$('heading').textContent='📋 Ukesrapporter'}
 
 function reportVisual(prev,w){
