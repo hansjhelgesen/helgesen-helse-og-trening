@@ -155,8 +155,8 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 .strength-order button{flex:1;min-height:42px}
 .strength-name-suggestions{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px}.strength-name-suggestions button{flex:none;font-size:13px;padding:7px 10px;min-height:38px}.strength-image-results:empty{display:none}.strength-image-results small{display:block;color:#a8d5f5;font-size:10px}.strength-web-link{display:block;padding:10px 0;font-size:14px}.strength-form-grid{margin-top:8px}
 .strength-remarks{margin:8px 0 12px;color:#bfd5ea;overflow-wrap:anywhere}.strength-remarks strong{font-size:13px}.strength-remarks p{white-space:pre-wrap;margin:4px 0 0;color:#f1f7ff}#strengthForm textarea,#strengthExerciseRemarks{display:block;width:100%;box-sizing:border-box;border:1px solid #83a7c9;border-radius:12px;padding:12px;margin:4px 0 12px;font:inherit;background:#fff;color:#142b49;resize:vertical}
-.strength-set-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;color:#bfd5ea}.strength-set-heading strong{color:#f1f7ff}.strength-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin:0 0 14px}.strength-set-grid button{min-height:58px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px}.strength-set-grid button span{font-size:20px;line-height:1}.strength-set-grid button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list h3{margin:0 0 12px}.strength-list-item{margin:0 0 10px}.strength-list-open{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-height:68px;padding:12px;border-radius:13px}.strength-list-open strong{display:block;font-size:17px;overflow-wrap:anywhere}.strength-list-open small{display:block;font-size:13px;margin-top:5px;font-weight:500}.strength-list-open>span{flex:none;font-weight:750}.strength-list-open.strength-list-done{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list-open.strength-list-done>span{font-size:14px}.strength-manage{margin:5px 2px 10px;font-size:13px;color:#bfd5ea}.strength-manage summary{cursor:pointer;padding:7px 3px}.strength-saved{color:#86d4ae;margin:10px 0 0;font-weight:700}#strengthSaveStatus:empty,#strengthWorkoutMessage:empty{display:none}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.2</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+.strength-set-rows{display:grid;gap:7px;margin-bottom:14px}.strength-set-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,86px) minmax(88px,108px);gap:8px;align-items:center;background:#142b49;border-radius:11px;padding:8px}.strength-set-row label{font-size:12px;color:#bfd5ea;text-align:center}.strength-set-row input{margin:3px 0 0;padding:7px 3px;min-height:44px;text-align:center;font-weight:650}.strength-set-row button{min-height:50px;padding:8px 4px;font-size:14px}.strength-set-row button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-set-row:has(button[aria-pressed="true"]){border:1px solid #62bf92}.strength-delete-exercise{color:#ffd1b8!important;border-color:#c68f87!important}.strength-set-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;color:#bfd5ea}.strength-set-heading strong{color:#f1f7ff}.strength-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin:0 0 14px}.strength-set-grid button{min-height:58px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px}.strength-set-grid button span{font-size:20px;line-height:1}.strength-set-grid button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list h3{margin:0 0 12px}.strength-list-item{margin:0 0 10px}.strength-list-open{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-height:68px;padding:12px;border-radius:13px}.strength-list-open strong{display:block;font-size:17px;overflow-wrap:anywhere}.strength-list-open small{display:block;font-size:13px;margin-top:5px;font-weight:500}.strength-list-open>span{flex:none;font-weight:750}.strength-list-open.strength-list-done{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list-open.strength-list-done>span{font-size:14px}.strength-manage{margin:5px 2px 10px;font-size:13px;color:#bfd5ea}.strength-manage summary{cursor:pointer;padding:7px 3px}.strength-saved{color:#86d4ae;margin:10px 0 0;font-weight:700}#strengthSaveStatus:empty,#strengthWorkoutMessage:empty{display:none}
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.3</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:16%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:79.445%;--y:33%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:79.445%;--y:67%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -771,16 +771,28 @@ function strengthCheckedSets(x){
 function strengthHasActivity(x){return strengthCheckedSets(x).length>0}
 function strengthAllSetsDone(x){return Number(x.sets)>0&&strengthCheckedSets(x).length===Number(x.sets)}
 function strengthDoneToday(day=date()){return new Set(strengthLogs().filter(x=>x.date===day).flatMap(x=>(x.strengthExercises||[]).filter(a=>Array.isArray(a.checkedSets)?strengthAllSetsDone(a):a.done!==false).map(a=>a.exerciseId)))}
-function strengthSetHtml(x){
- const checked=new Set(strengthCheckedSets(x)),total=Math.max(0,Math.min(100,Math.floor(Number(x.sets)||0)));
- return '<div class="strength-set-heading"><strong>Utførte sett</strong><span>'+checked.size+' av '+total+'</span></div><div class="strength-set-grid">'+Array.from({length:total},(_,i)=>{const n=i+1,done=checked.has(n);return '<button type="button" data-strength-set="'+n+'" aria-pressed="'+done+'" aria-label="Sett '+n+(done?', utført':', ikke utført')+'"><span aria-hidden="true">'+(done?'✓':'○')+'</span>Sett '+n+'</button>'}).join('')+'</div>'
+function strengthSetHtml(x,overrides=null){
+ const checked=new Set(strengthCheckedSets(x)),results=new Map(strengthSetResults(x).map(a=>[a.set,a.reps])),pending=new Map((x.setRepOverrides||[]).map(a=>[a.set,a.reps])),total=Math.max(0,Math.min(100,Math.floor(Number(x.sets)||0)));
+ if(overrides)for(const [n,reps] of overrides)pending.set(n,reps);
+ return '<div class="strength-set-heading"><strong>Utførte sett</strong><span>'+checked.size+' av '+total+'</span></div><div class="strength-set-rows">'+Array.from({length:total},(_,i)=>{const n=i+1,done=checked.has(n),explicit=pending.has(n)||results.has(n),reps=pending.get(n)??results.get(n)??x.reps;return '<div class="strength-set-row"><strong>Sett '+n+'</strong><label>Reps<input type="number" inputmode="numeric" min="0" max="999" step="1" required data-strength-reps="'+n+'" data-edited="'+(explicit?'1':'0')+'" aria-label="Faktisk antall repetisjoner, sett '+n+'" value="'+esc(reps)+'"></label><button type="button" data-strength-set="'+n+'" aria-pressed="'+done+'" aria-label="Sett '+n+(done?', utført':', ikke utført')+'">'+(done?'✓ Utført':'○ Utført')+'</button></div>'}).join('')+'</div>'
+}
+function strengthReadRepFields(){
+ const edits=new Map();
+ for(const el of $('content').querySelectorAll('[data-strength-reps]')){
+  const n=Number(el.dataset.strengthReps);
+  if(el.dataset.edited!=='1')continue;
+  const reps=Number(el.value);
+  if(el.value===''||el.validity?.badInput||!Number.isInteger(reps)||reps<0||reps>999)return {error:'Kontroller antall repetisjoner på sett '+n+'.'};
+  edits.set(n,reps)
+ }
+ return {edits}
 }
 function strengthSetResults(x){return strengthCheckedSets(x).map(n=>{const a=Array.isArray(x.setResults)?x.setResults.find(r=>r.set===n):null;return {set:n,weight:a?a.weight??null:x.weight??null,reps:a?+a.reps:+x.reps}})}
-function strengthSetControls(disabled){$('content').querySelectorAll('[data-strength-set]').forEach(b=>b.disabled=disabled)}
+function strengthSetControls(disabled){$('content').querySelectorAll('[data-strength-set],[data-strength-reps]').forEach(b=>b.disabled=disabled)}
 
 async function strengthArchiveDraft(d,automatic=false){
  if(!d)return;
- if(!d.exercises.some(strengthHasActivity)){await strengthRemove(strengthDraftId);return}
+ if(!strengthDraftExercises(d).some(strengthHasActivity)){await strengthRemove(strengthDraftId);return}
  const last=automatic?new Date(d.lastActivityAt||d.startedAt):new Date();
  const data=strengthHistoryEntry(d,Number.isFinite(last.getTime())?last:new Date());
  if(automatic&&!d.lastActivityAt){data.minutes=0;data.note+=' · Varighet ikke registrert'}
@@ -802,37 +814,61 @@ function strengthReadMetrics(x){
  if(values.sets<min)return {error:'Sett antallet til minst '+min+', fjern avkrysningen på siste utførte sett, og reduser deretter.'};
  return {values,changed:values.weight!==(x.weight==null||x.weight===''?null:Number(x.weight))||values.reps!==Number(x.reps)||values.sets!==Number(x.sets)}
 }
-function strengthBindSetButtons(){ $('content').querySelectorAll('[data-strength-set]').forEach(b=>b.onclick=()=>strengthLeaveExercise(()=>{},Number(b.dataset.strengthSet))) }
+function strengthBindSetButtons(){ 
+ $('content').querySelectorAll('[data-strength-set]').forEach(b=>b.onclick=()=>strengthLeaveExercise(()=>{},Number(b.dataset.strengthSet)));
+ $('content').querySelectorAll('[data-strength-reps]').forEach(el=>el.oninput=()=>{el.dataset.edited='1';$('strengthSaveMetrics').hidden=false})
+}
 function strengthPreviewMetrics(x){
  if(strengthBusy)return;
  const state=strengthReadMetrics(x),message=$('strengthWorkoutMessage'),save=$('strengthSaveMetrics');
- save.hidden=!state.error&&!state.changed;message.textContent=state.error||'';
+ save.hidden=!state.error&&!state.changed&&!$('content').querySelectorAll('[data-strength-reps][data-edited="1"]').length;message.textContent=state.error||'';
  if(state.error)return;
- const preview={...x,...state.values,checkedSets:strengthCheckedSets(x)};
- $('strengthSetsArea').innerHTML=strengthSetHtml(preview);strengthBindSetButtons()
+ const reps=strengthReadRepFields();if(reps.error){message.textContent=reps.error;return}
+ const preview={...x,...state.values,checkedSets:strengthCheckedSets(x),setResults:strengthSetResults(x)};
+ $('strengthSetsArea').innerHTML=strengthSetHtml(preview,reps.edits);strengthBindSetButtons()
 }
 function strengthHistoryMetrics(x){
  const data=strengthSetResults(x),different=data.some(a=>a.weight!==(x.weight??null)||a.reps!==Number(x.reps));
- return (different?'<p class="muted">Sist innstilte verdier</p>':'')+strengthMetric(x)+(Array.isArray(x.checkedSets)?'<p class="muted">'+data.length+' av '+esc(x.sets)+' sett utført</p>':'')+(different?'<div class="muted">'+data.map(a=>'Sett '+a.set+': '+(a.weight==null?'–':esc(fmt(a.weight))+' kg')+' · '+esc(a.reps)+' reps').join('<br>')+'</div>':'')
+ return (different?'<p class="muted">Sist innstilte verdier</p>':'')+strengthMetric(x)+(Array.isArray(x.checkedSets)?'<p class="muted">'+data.length+' av '+esc(x.sets)+' sett utført</p>':'')+(data.length?'<div class="muted">'+data.map(a=>'Sett '+a.set+': '+(a.weight==null?'–':esc(fmt(a.weight))+' kg')+' · '+esc(a.reps)+' reps').join('<br>')+'</div>':'')
 }
 function strengthHost(url,host){try{const u=new URL(url);return u.protocol==='https:'&&u.hostname===host&&!u.username&&!u.password}catch(e){return false}}
 function strengthImageValid(img){return img&&((img.kind==='own'&&typeof img.src==='string'&&img.src.length<200000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img.src))||(img.kind==='commons'&&strengthHost(img.src,'upload.wikimedia.org')&&strengthHost(img.page,'commons.wikimedia.org'))||(img.kind==='openverse'&&strengthHost(img.src,'api.openverse.org')&&strengthHost(img.page,'openverse.org')))}
 function strengthImageHtml(img){if(!strengthImageValid(img))return '';return '<img class="strength-img" loading="lazy" referrerpolicy="no-referrer" src="'+esc(img.src)+'" alt="Illustrasjon av øvelsen">'+(img.kind!=='own'?'<p class="strength-credit">'+esc(img.author||(img.kind==='commons'?'Wikimedia Commons':'Openverse'))+' · '+esc(img.license||'')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(img.page)+'">Bildekilde</a></p>':'')}
-function strengthSessionCopy(x){return {exerciseId:x.id,name:x.name,weight:x.weight??null,reps:+x.reps,sets:+x.sets,remarks:String(x.remarks||''),checkedSets:[],setResults:[],done:false}}
+function strengthSessionCopy(x){return {exerciseId:x.id,name:x.name,weight:x.weight??null,reps:+x.reps,sets:+x.sets,remarks:String(x.remarks||''),checkedSets:[],setResults:[],setRepOverrides:[],done:false}}
 function strengthElapsed(start,now=Date.now()){const t=Date.parse(start);return Number.isFinite(t)?Math.max(1,Math.round((now-t)/60000)):1}
+function strengthDraftExercises(d){return [...d.exercises,...(d.removedExercises||[])]}
 function strengthHistoryEntry(d,now=new Date()){
- const completed=d.exercises.filter(strengthHasActivity).map(x=>({exerciseId:x.exerciseId,name:x.name,weight:x.weight??null,reps:+x.reps,sets:+x.sets,checkedSets:strengthCheckedSets(x),setResults:strengthSetResults(x),done:strengthAllSetsDone(x),remarks:String(x.remarks||'')}));
+ const all=strengthDraftExercises(d),completed=all.filter(strengthHasActivity).map(x=>({exerciseId:x.exerciseId,name:x.name,weight:x.weight??null,reps:+x.reps,sets:+x.sets,checkedSets:strengthCheckedSets(x),setResults:strengthSetResults(x),done:strengthAllSetsDone(x),remarks:String(x.remarks||'')}));
  const full=completed.filter(x=>x.done).length,partial=completed.length-full;
- return {type:'training',name:'Styrketrening',date:d.date,minutes:strengthElapsed(d.startedAt,now.getTime()),km:'',note:full+' av '+d.exercises.length+' øvelser utført'+(partial?' · '+partial+' delvis utført':''),strengthSession:true,startedAt:d.startedAt,finishedAt:now.toISOString(),plannedCount:d.exercises.length,strengthExercises:completed}
+ return {type:'training',name:'Styrketrening',date:d.date,minutes:strengthElapsed(d.startedAt,now.getTime()),km:'',note:full+' av '+all.length+' øvelser utført'+(partial?' · '+partial+' delvis utført':''),strengthSession:true,startedAt:d.startedAt,finishedAt:now.toISOString(),plannedCount:all.length,strengthExercises:completed}
 }
 function strengthRenderIfActive(){if(active==='strength')renderStrength()}
 async function strengthAction(task){
  if(strengthBusy)return false;strengthBusy=true;strengthError='';let ok=false;
  try{ok=await task();return ok}catch(e){strengthError='Kunne ikke lagre: '+(e.code==='permission-denied'?'Ingen skrivetilgang til databasen.':e.code||e.message||'Prøv igjen.');status(strengthError);return false}
- finally{strengthBusy=false;if(active==='strength'&&strengthScreen==='edit'&&!ok){const b=$('strengthSaveExercise'),m=$('strengthSaveStatus');if(b)b.disabled=false;if(m)m.textContent=strengthError||'Kunne ikke lagre. Prøv igjen.'}else if(active==='strength'&&strengthScreen==='exercise'&&!ok){const m=$('strengthWorkoutMessage');if(m)m.textContent=strengthError||'Kunne ikke lagre. Prøv igjen.';for(const id of ['strengthMark','strengthToList','strengthExerciseRemarks','strengthSessionWeight','strengthSessionReps','strengthSessionSets','strengthSaveMetrics']){const el=$(id);if(el)el.disabled=false}strengthSetControls(false)}else strengthRenderIfActive()}
+ finally{strengthBusy=false;if(active==='strength'&&strengthScreen==='edit'&&!ok){const b=$('strengthSaveExercise'),m=$('strengthSaveStatus');if(b)b.disabled=false;if(m)m.textContent=strengthError||'Kunne ikke lagre. Prøv igjen.'}else if(active==='strength'&&strengthScreen==='exercise'&&!ok){const m=$('strengthWorkoutMessage');if(m)m.textContent=strengthError||'Kunne ikke lagre. Prøv igjen.';for(const id of ['strengthMark','strengthToList','strengthExerciseRemarks','strengthSessionWeight','strengthSessionReps','strengthSessionSets','strengthSaveMetrics','strengthDeleteCurrent']){const el=$(id);if(el)el.disabled=false}strengthSetControls(false)}else strengthRenderIfActive()}
 }
 async function strengthWrite(id,data){await setDoc(ref(id),data);rows=[...rows.filter(x=>x.id!==id),{...data,id}];summary();status('Lagret og synkronisert');return true}
 async function strengthRemove(id){await deleteDoc(ref(id));rows=rows.filter(x=>x.id!==id);return true}
+async function strengthDeleteExercise(id){
+ if(strengthBusy)return false;
+ const plan=strengthPlan().find(x=>x.id===id),draft=strengthDraft(),selected=draft?.exercises.find(x=>x.exerciseId===id);
+ if(!plan&&!selected)return false;
+ if(!confirm('Slette '+(plan?.name||selected.name)+' fra treningsplanen? Utførte sett og tidligere treningslogger beholdes.'))return false;
+ return strengthAction(async()=>{
+  const batch=writeBatch(db);
+  if(plan)batch.delete(ref(id));
+  let updated=null,removeDraft=false;
+  if(selected){
+   updated={exercises:draft.exercises.filter(x=>x.exerciseId!==id),removedExercises:[...(draft.removedExercises||[]),...(strengthHasActivity(selected)?[selected]:[])]};
+   removeDraft=!updated.exercises.length&&!updated.removedExercises.length;
+   if(removeDraft)batch.delete(ref(strengthDraftId));else batch.update(ref(strengthDraftId),updated)
+  }
+  await batch.commit();
+  rows=rows.filter(x=>x.id!==id&&!(removeDraft&&x.id===strengthDraftId)).map(x=>updated&&x.id===strengthDraftId?{...x,...updated}:x);
+  strengthScreen='plan';strengthSelectedId=null;strengthSavedName='';summary();status('Øvelse slettet');window.scrollTo(0,0);return true
+ })
+}
 async function strengthLeaveExercise(after,setNumber=null,stay=false){
  if(strengthBusy)return false;
  const input=$('strengthExerciseRemarks'),draft=strengthDraft(),selected=draft?.exercises.find(x=>x.exerciseId===strengthSelectedId);
@@ -840,13 +876,16 @@ async function strengthLeaveExercise(after,setNumber=null,stay=false){
  const state=strengthReadMetrics(selected);
  if(state.error){$('strengthWorkoutMessage').textContent=state.error;return false}
  const metrics=state.values,remarks=input.value.trim(),changed=state.changed||remarks!==String(selected.remarks||''),toggle=Number.isInteger(setNumber)&&setNumber>=1&&setNumber<=metrics.sets;
- const results=strengthSetResults(selected),checked=new Map(results.map(a=>[a.set,a]));
- if(toggle){if(checked.has(setNumber))checked.delete(setNumber);else checked.set(setNumber,{set:setNumber,weight:metrics.weight,reps:metrics.reps})}
- const setResults=[...checked.values()].sort((a,b)=>a.set-b),checkedSets=setResults.map(a=>a.set);strengthSetControls(true);
- for(const id of ['strengthMark','strengthToList','strengthExerciseRemarks','strengthSessionWeight','strengthSessionReps','strengthSessionSets','strengthSaveMetrics']){const el=$(id);if(el)el.disabled=true}
+ const repState=strengthReadRepFields();if(repState.error){$('strengthWorkoutMessage').textContent=repState.error;return false}
+ const results=strengthSetResults(selected),checked=new Map(results.map(a=>[a.set,{...a,reps:repState.edits.get(a.set)??a.reps}]));
+ const pending=new Map([...repState.edits].filter(([n])=>n<=metrics.sets));
+ if(toggle){if(checked.has(setNumber)){pending.set(setNumber,checked.get(setNumber).reps);checked.delete(setNumber)}else checked.set(setNumber,{set:setNumber,weight:metrics.weight,reps:pending.get(setNumber)??metrics.reps})}
+ const setResults=[...checked.values()].sort((a,b)=>a.set-b),checkedSets=setResults.map(a=>a.set),setRepOverrides=[...pending].filter(([n])=>!checked.has(n)).sort((a,b)=>a[0]-b[0]).map(([set,reps])=>({set,reps}));
+ const repChanged=JSON.stringify(setResults)!==JSON.stringify(results)||JSON.stringify(setRepOverrides)!==JSON.stringify(selected.setRepOverrides||[]);strengthSetControls(true);
+ for(const id of ['strengthMark','strengthToList','strengthExerciseRemarks','strengthSessionWeight','strengthSessionReps','strengthSessionSets','strengthSaveMetrics','strengthDeleteCurrent']){const el=$(id);if(el)el.disabled=true}
  return strengthAction(async()=>{
-  if(changed||toggle){
-   const exercises=draft.exercises.map(x=>x.exerciseId===selected.exerciseId?{...x,...metrics,remarks,checkedSets,setResults,done:checkedSets.length===metrics.sets}:x);
+  if(changed||toggle||repChanged){
+   const exercises=draft.exercises.map(x=>x.exerciseId===selected.exerciseId?{...x,...metrics,remarks,checkedSets,setResults,setRepOverrides,done:checkedSets.length===metrics.sets}:x);
    const plan=changed?strengthPlan().find(x=>x.id===selected.exerciseId):null;
    const batch=writeBatch(db);
    const updated=toggle?{exercises,lastActivityAt:new Date().toISOString()}:{exercises};
@@ -873,15 +912,16 @@ function renderStrength(){
  }
  const selected=draft?.exercises.find(x=>x.exerciseId===strengthSelectedId);
  if(strengthScreen==='exercise'&&selected){
- c.innerHTML='<button type="button" class="secondary strength-wide" id="strengthToList">← Til treningsøkten</button><section class="strength-card '+(strengthAllSetsDone(selected)?'done':'')+'"><h3>'+esc(selected.name)+'</h3>'+strengthImageHtml(plan.find(p=>p.id===selected.exerciseId)?.image)+strengthEditMetrics(selected)+'<div id="strengthSetsArea">'+strengthSetHtml(selected)+'</div>'+'<label for="strengthExerciseRemarks">Merknader<textarea id="strengthExerciseRemarks" rows="3" maxlength="1000" placeholder="Skriv merknader her …">'+esc(selected.remarks||'')+'</textarea></label><button id="strengthMark" type="button" class="strength-wide '+(strengthAllSetsDone(selected)?'strength-done':'secondary')+'">'+(strengthAllSetsDone(selected)?'✓ Ferdig – til treningsøkten':'← Til treningsøkten')+'</button><p id="strengthWorkoutMessage" class="muted" role="status">'+esc(strengthError)+'</p></section>';
+ c.innerHTML='<button type="button" class="secondary strength-wide" id="strengthToList">← Til treningsøkten</button><section class="strength-card '+(strengthAllSetsDone(selected)?'done':'')+'"><h3>'+esc(selected.name)+'</h3>'+strengthImageHtml(plan.find(p=>p.id===selected.exerciseId)?.image)+strengthEditMetrics(selected)+'<div id="strengthSetsArea">'+strengthSetHtml(selected)+'</div>'+'<label for="strengthExerciseRemarks">Merknader<textarea id="strengthExerciseRemarks" rows="3" maxlength="1000" placeholder="Skriv merknader her …">'+esc(selected.remarks||'')+'</textarea></label><button id="strengthMark" type="button" class="strength-wide '+(strengthAllSetsDone(selected)?'strength-done':'secondary')+'">'+(strengthAllSetsDone(selected)?'✓ Ferdig – til treningsøkten':'← Til treningsøkten')+'</button><button type="button" class="secondary strength-wide strength-delete-exercise" id="strengthDeleteCurrent">Slett øvelse</button><p id="strengthWorkoutMessage" class="muted" role="status">'+esc(strengthError)+'</p></section>';
  $('strengthToList').onclick=()=>strengthLeaveExercise(()=>window.scrollTo(0,0));
  $('strengthMark').onclick=()=>strengthLeaveExercise(()=>window.scrollTo(0,0));
  $('strengthSaveMetrics').onclick=()=>strengthLeaveExercise(()=>{},null,true);
+ $('strengthDeleteCurrent').onclick=()=>strengthDeleteExercise(selected.exerciseId);
  for(const id of ['strengthSessionWeight','strengthSessionReps','strengthSessionSets'])$(id).oninput=()=>strengthPreviewMetrics(selected);
  strengthBindSetButtons();return
  }
  strengthScreen='plan';
- const list=draft?draft.exercises:plan,sessionCompleted=draft?list.filter(strengthAllSetsDone).length:0,sessionStarted=draft?list.filter(strengthHasActivity).length:0,completed=list.filter(x=>strengthAllSetsDone(x)||logged.has(draft?x.exerciseId:x.id)).length,total=list.length;
+ const list=draft?draft.exercises:plan,sessionCompleted=draft?list.filter(strengthAllSetsDone).length:0,sessionStarted=draft?strengthDraftExercises(draft).filter(strengthHasActivity).length:0,completed=list.filter(x=>strengthAllSetsDone(x)||logged.has(draft?x.exerciseId:x.id)).length,total=list.length;
  const pendingOld=oldDraft&&oldDraft.date!==date()?oldDraft:null;
  const extra=draft?plan.filter(p=>!list.some(x=>x.exerciseId===p.id)):[];
  c.innerHTML='<section class="strength-head"><h3>'+ (draft?'Pågående treningsøkt':'Min treningsøkt')+'</h3><div class="dash-line"><span>'+ 'Utført i dag'+'</span><strong>'+ (completed+' av '+total)+'</strong></div>'+(total?'<div class="strength-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+completed+'"><i style="width:'+(total?100*completed/total:0)+'%"></i></div>':'')+'<p class="muted">'+(total?'Trykk på øvelsen du vil starte.':'Legg til en øvelse for å bygge treningsøkten.')+'</p><div class="strength-actions"><button type="button" id="strengthAdd">＋ Ny øvelse</button><button type="button" id="strengthHistory" class="secondary">📋 Treningslogg</button></div>'+(strengthSavedName?'<p class="strength-saved" role="status">✓ '+esc(strengthSavedName)+' lagt til i treningsøkten</p>':'')+(strengthError?'<p class="error" role="status">'+esc(strengthError)+'</p>':'')+'</section>'+(total?'<section class="strength-list"><h3>Øvelser</h3>'+list.map((x,i)=>strengthRow(x,i,Boolean(draft),logged)).join('')+'</section>':'')+(extra.length?'<section class="strength-list"><h3>Andre lagrede øvelser</h3>'+extra.map(x=>'<button type="button" class="strength-wide" data-strength-extra="'+esc(x.id)+'">＋ '+esc(x.name)+'</button>').join('')+'</section>':'')+(draft?'<section><button type="button" id="strengthFinish" class="strength-wide" '+(!sessionStarted?'disabled':'')+'>Lagre og avslutt økt</button><button type="button" id="strengthCancel" class="secondary strength-wide">Avbryt økt</button></section>':'');
@@ -898,7 +938,7 @@ function renderStrength(){
   strengthAction(async()=>{await strengthCloseOldDraft();return true});
  }
  c.querySelectorAll('[data-strength-edit]').forEach(b=>b.onclick=()=>{strengthEdit=plan.find(x=>x.id===b.dataset.strengthEdit);strengthImage=strengthImageValid(strengthEdit?.image)?strengthEdit.image:null;strengthSavedName='';strengthError='';strengthScreen='edit';renderStrength();window.scrollTo(0,0)});
- c.querySelectorAll('[data-strength-remove]').forEach(b=>b.onclick=()=>{if(confirm('Slette øvelsen fra treningsplanen? Tidligere økter beholdes.'))strengthAction(()=>strengthRemove(b.dataset.strengthRemove))});
+ c.querySelectorAll('[data-strength-remove]').forEach(b=>b.onclick=()=>{strengthDeleteExercise(b.dataset.strengthRemove)});
  c.querySelectorAll('[data-strength-move]').forEach(b=>b.onclick=()=>{if(strengthBusy)return;const i=+b.dataset.strengthMove,j=i+(+b.dataset.dir);if(j<0||j>=plan.length)return;const next=[...plan];[next[i],next[j]]=[next[j],next[i]];strengthAction(async()=>{const batch=writeBatch(db);next.forEach((x,n)=>batch.update(ref(x.id),{order:n}));await batch.commit();const orders=new Map(next.map((x,n)=>[x.id,n]));rows=rows.map(x=>orders.has(x.id)?{...x,order:orders.get(x.id)}:x);return true})})
 }
 const strengthAliases={'benkpress':'bench press','benkpress med manualer':'dumbbell bench press','skråbenk':'incline bench press','skrå benkpress':'incline bench press','skråbenk med manualer':'incline dumbbell press','knebøy':'squat exercise','knebøy med stang':'barbell squat','goblet squat':'goblet squat','markløft':'deadlift','rumensk markløft':'romanian deadlift','skulderpress':'shoulder press','militærpress':'overhead press','brystpress':'chest press exercise','brystpress i apparat':'machine chest press','flyes':'dumbbell fly exercise','pec deck':'pec deck exercise','beinpress':'leg press','benpress':'leg press','nedtrekk':'lat pulldown','nedtrekk bredt grep':'wide grip lat pulldown','sittende roing':'seated cable row','roing':'rowing exercise','enarms roing':'single arm dumbbell row','stående roing':'upright row exercise','stangroing':'bent over barbell row','bicepscurl':'biceps curl','biceps curl':'biceps curl','hammercurl':'hammer curl','tricepspress':'triceps pushdown','triceps nedpress':'triceps pushdown','franskpress':'skull crusher exercise','planke':'plank exercise','sideplanke':'side plank exercise','armhevinger':'push up exercise','push ups':'push up exercise','utfall':'lunge exercise','gående utfall':'walking lunge','bulgarsk utfall':'bulgarian split squat','leg extension':'leg extension exercise','beinstrekk':'leg extension exercise','benspark':'leg extension exercise','lårcurl':'leg curl exercise','leg curl':'leg curl exercise','tåhev':'calf raise','rygghev':'back extension exercise','sidehev':'lateral raise','fronthev':'front raise exercise','face pull':'face pull exercise','mageøvelse':'abdominal exercise','situps':'sit up exercise','crunch':'abdominal crunch','hoftehev':'glute bridge','hip thrust':'hip thrust exercise','step up':'step up exercise','dips':'parallel bar dips','pull ups':'pull up exercise','chins':'chin up exercise','omvendt flyes':'reverse fly exercise','kabelroing':'seated cable row','kabelcross':'cable crossover exercise','triceps over hodet':'overhead triceps extension','beinspark':'leg extension exercise','bakside lår':'leg curl exercise','stående tåhev':'standing calf raise','sittende tåhev':'seated calf raise','skulderhev':'dumbbell shrug','kettlebell swing':'kettlebell swing','romaskin':'rowing machine exercise','tredemølle':'treadmill walking'};
