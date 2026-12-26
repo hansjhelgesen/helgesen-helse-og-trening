@@ -156,7 +156,7 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 .strength-name-suggestions{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px}.strength-name-suggestions button{flex:none;font-size:13px;padding:7px 10px;min-height:38px}.strength-image-results:empty{display:none}.strength-image-results small{display:block;color:#a8d5f5;font-size:10px}.strength-web-link{display:block;padding:10px 0;font-size:14px}.strength-form-grid{margin-top:8px}
 .strength-remarks{margin:8px 0 12px;color:#bfd5ea;overflow-wrap:anywhere}.strength-remarks strong{font-size:13px}.strength-remarks p{white-space:pre-wrap;margin:4px 0 0;color:#f1f7ff}#strengthForm textarea,#strengthExerciseRemarks{display:block;width:100%;box-sizing:border-box;border:1px solid #83a7c9;border-radius:12px;padding:12px;margin:4px 0 12px;font:inherit;background:#fff;color:#142b49;resize:vertical}
 .strength-set-rows{display:grid;gap:7px;margin-bottom:14px}.strength-set-row{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(82px,104px);gap:7px;align-items:center;background:#142b49;border-radius:11px;padding:8px}.strength-set-row>strong{overflow-wrap:anywhere}.strength-rep-control{font-size:12px;color:#bfd5ea;text-align:center}.strength-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-top:4px;gap:2px}.strength-stepper output{font-size:17px;font-weight:750;color:#f1f7ff;font-variant-numeric:tabular-nums;text-align:center}.strength-set-row button{min-height:50px;padding:8px 4px;font-size:14px}.strength-set-row .strength-stepper button{font-size:24px;line-height:1;min-height:44px;touch-action:manipulation;padding:0;border-radius:10px}.strength-stepper button:disabled{opacity:.45}@media(max-width:380px){.strength-set-row{grid-template-columns:minmax(128px,1fr) minmax(82px,1fr)}.strength-set-row>strong{grid-column:1/-1}.strength-stepper{max-width:166px;margin-inline:auto}}.strength-set-row button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-set-row:has(button[aria-pressed="true"]){border:1px solid #62bf92}.strength-delete-exercise{color:#ffd1b8!important;border-color:#c68f87!important}.strength-set-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;color:#bfd5ea}.strength-set-heading strong{color:#f1f7ff}.strength-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin:0 0 14px}.strength-set-grid button{min-height:58px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px}.strength-set-grid button span{font-size:20px;line-height:1}.strength-set-grid button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list h3{margin:0 0 12px}.strength-list-item{margin:0 0 10px}.strength-list-open{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-height:68px;padding:12px;border-radius:13px}.strength-list-open strong{display:block;font-size:17px;overflow-wrap:anywhere}.strength-list-open small{display:block;font-size:13px;margin-top:5px;font-weight:500}.strength-list-open>span{flex:none;font-weight:750}.strength-list-open.strength-list-done{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list-open.strength-list-done>span{font-size:14px}.strength-manage{margin:5px 2px 10px;font-size:13px;color:#bfd5ea}.strength-manage summary{cursor:pointer;padding:7px 3px}.strength-saved{color:#86d4ae;margin:10px 0 0;font-weight:700}#strengthSaveStatus:empty,#strengthWorkoutMessage:empty{display:none}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.8</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.9</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:16%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:79.445%;--y:33%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:79.445%;--y:67%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -644,9 +644,10 @@ function reportShareLayout(g,items,usable=788){
 
  return lines;
 }
+const reportPdfFormat={width:900,pw:595.28,ph:841.89,margin:15,height:Math.floor(900*(841.89-30)/(595.28-30))};
 function reportShareGroups(model,g){
  const pages=[];let current=[],used=0;
- const max=1320,overhead=121;
+ const header=32+55+48+((model.demo||model.ongoing)?42:0),max=reportPdfFormat.height-header-42,overhead=121;
  const flush=()=>{if(current.length)pages.push(current);current=[];used=0};
  const height=i=>reportShareLayout(g,[i],788)[0].h;
  for(const b of model.blocks){
@@ -669,9 +670,9 @@ function reportShareGroups(model,g){
  flush();return pages;
 }
 async function reportSharePage(model){
- const canvas=document.createElement('canvas');canvas.width=900;canvas.height=4000;
+ const canvas=document.createElement('canvas');canvas.width=reportPdfFormat.width;canvas.height=reportPdfFormat.height;
  const g=canvas.getContext('2d');if(!g)throw Error('Canvas unavailable');
- const W=900,left=28,pad=28,x=left+pad,right=W-left-pad,usable=right-x;
+ const W=canvas.width,left=28,pad=28,x=left+pad,right=W-left-pad,usable=right-x;
  const fonts=(size,bold=false)=>g.font=(bold?'700 ':'400 ')+size+'px system-ui, sans-serif';
  const wrap=(str,width,size,bold=false)=>{fonts(size,bold);const lines=[];for(const word of String(str||'').split(/\s+/)){const last=lines[lines.length-1];if(last&&g.measureText(last+' '+word).width<=width)lines[lines.length-1]=last+' '+word;else lines.push(word)}return lines};
  const draw=(str,xx,yy,size,color,bold=false)=>{fonts(size,bold);g.fillStyle=color;g.fillText(str,xx,yy)};
@@ -700,7 +701,7 @@ async function reportSharePage(model){
  for(const b of model.blocks){
   const lines=reportShareLayout(g,b.items,usable);
   const h=pad*2+45+lines.reduce((a,i)=>a+i.h,0);
-  if(y+h>canvas.height-20)throw Error('Report page too tall');
+  if(y+h+20>canvas.height-32)throw Error('Report page too tall');
   box(left,y,W-left*2,h,b.title.includes('UKENS RESULTAT')?'#284b70':'#233f60');
   let yy=y+27;draw(b.title,x,yy+22,25,'#bfd5ea',true);yy+=45;
   for(const i of lines){
@@ -714,8 +715,8 @@ async function reportSharePage(model){
   }
   y+=h+20;
  }
- const result=document.createElement('canvas');result.width=W;result.height=y+8;const rg=result.getContext('2d');rg.fillStyle='#142b49';rg.fillRect(0,0,W,result.height);rg.drawImage(canvas,0,0);draw('Side '+model.page+' av '+model.pageCount,right-125,y-3,20,'#bfd5ea');rg.drawImage(canvas,0,0);
- const blob=await new Promise(resolve=>result.toBlob(resolve,'image/jpeg',0.94));if(!blob||blob.type!=='image/jpeg')throw Error('PDF page unavailable');return {bytes:new Uint8Array(await blob.arrayBuffer()),width:W,height:result.height};
+ g.save();g.textAlign='right';draw('Side '+model.page+' av '+model.pageCount,right,canvas.height-15,20,'#bfd5ea');g.restore();
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.94));if(!blob||blob.type!=='image/jpeg')throw Error('PDF page unavailable');return {bytes:new Uint8Array(await blob.arrayBuffer()),width:W,height:canvas.height};
 }
 
 function reportPdfBytes(pages){
@@ -726,7 +727,9 @@ function reportPdfBytes(pages){
  obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
  obj(2,['<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
  pages.forEach((page,i)=>{
-  const id=3+i*3,PW=595.28,PH=841.89,margin=15,scale=Math.min((PW-2*margin)/page.width,(PH-2*margin)/page.height),w=page.width*scale,h=page.height*scale,x=(PW-w)/2,y=PH-margin-h;
+  const {pw:PW,ph:PH,margin,width,height}=reportPdfFormat;
+  if(page.width!==width||page.height!==height)throw Error('Unexpected report page size');
+  const id=3+i*3,scale=(PW-2*margin)/width,w=width*scale,h=height*scale,x=margin,y=PH-margin-h;
   const commands='0.0784 0.1686 0.2863 rg 0 0 '+PW+' '+PH+' re f\nq '+w.toFixed(3)+' 0 0 '+h.toFixed(3)+' '+x.toFixed(3)+' '+y.toFixed(3)+' cm /Im0 Do Q\n';
   obj(id,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>']);
   obj(id+1,['<< /Type /XObject /Subtype /Image /Width '+page.width+' /Height '+page.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+page.bytes.length+' >>\nstream\n',page.bytes,'\nendstream']);
