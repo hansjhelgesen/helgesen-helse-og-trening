@@ -100,7 +100,7 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 
 /* Version 8.5: Friday history and recorded activity comparison */
 .report-history-chart{display:block;width:100%;height:auto;background:#142b49;border-radius:12px;margin:10px 0 6px;color:#bfd5ea}
-.report-compare-title{font-weight:700;margin:12px 0 6px}
+.report-strength-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.report-strength-cards .report-weight{background:#142b49;border-radius:11px;padding:10px;text-align:center}.report-strength-cards .report-weight strong{display:block;font-size:20px;margin-top:4px;color:#a8d5f5}.report-compare-title{font-weight:700;margin:12px 0 6px}
 .report-compare-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin:7px 0 4px;color:#bfd5ea}
 .report-compare-line strong{font-size:14px;color:#f1f7ff;white-space:nowrap}
 .report-compare-track{height:8px;background:#142b49;border-radius:9px;overflow:hidden}
@@ -156,7 +156,7 @@ main:has(#app:not([hidden]) #home:not([hidden])) header p{margin:0 0 2px}
 .strength-name-suggestions{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px}.strength-name-suggestions button{flex:none;font-size:13px;padding:7px 10px;min-height:38px}.strength-image-results:empty{display:none}.strength-image-results small{display:block;color:#a8d5f5;font-size:10px}.strength-web-link{display:block;padding:10px 0;font-size:14px}.strength-form-grid{margin-top:8px}
 .strength-remarks{margin:8px 0 12px;color:#bfd5ea;overflow-wrap:anywhere}.strength-remarks strong{font-size:13px}.strength-remarks p{white-space:pre-wrap;margin:4px 0 0;color:#f1f7ff}#strengthForm textarea,#strengthExerciseRemarks{display:block;width:100%;box-sizing:border-box;border:1px solid #83a7c9;border-radius:12px;padding:12px;margin:4px 0 12px;font:inherit;background:#fff;color:#142b49;resize:vertical}
 .strength-set-rows{display:grid;gap:7px;margin-bottom:14px}.strength-set-row{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(82px,104px);gap:7px;align-items:center;background:#142b49;border-radius:11px;padding:8px}.strength-set-row>strong{overflow-wrap:anywhere}.strength-rep-control{font-size:12px;color:#bfd5ea;text-align:center}.strength-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-top:4px;gap:2px}.strength-stepper output{font-size:17px;font-weight:750;color:#f1f7ff;font-variant-numeric:tabular-nums;text-align:center}.strength-set-row button{min-height:50px;padding:8px 4px;font-size:14px}.strength-set-row .strength-stepper button{font-size:24px;line-height:1;min-height:44px;touch-action:manipulation;padding:0;border-radius:10px}.strength-stepper button:disabled{opacity:.45}@media(max-width:380px){.strength-set-row{grid-template-columns:minmax(128px,1fr) minmax(82px,1fr)}.strength-set-row>strong{grid-column:1/-1}.strength-stepper{max-width:166px;margin-inline:auto}}.strength-set-row button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-set-row:has(button[aria-pressed="true"]){border:1px solid #62bf92}.strength-delete-exercise{color:#ffd1b8!important;border-color:#c68f87!important}.strength-set-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;color:#bfd5ea}.strength-set-heading strong{color:#f1f7ff}.strength-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin:0 0 14px}.strength-set-grid button{min-height:58px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px}.strength-set-grid button span{font-size:20px;line-height:1}.strength-set-grid button[aria-pressed="true"]{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list h3{margin:0 0 12px}.strength-list-item{margin:0 0 10px}.strength-list-open{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-height:68px;padding:12px;border-radius:13px}.strength-list-open strong{display:block;font-size:17px;overflow-wrap:anywhere}.strength-list-open small{display:block;font-size:13px;margin-top:5px;font-weight:500}.strength-list-open>span{flex:none;font-weight:750}.strength-list-open.strength-list-done{background:#86d4ae!important;color:#142b49;border-color:#62bf92}.strength-list-open.strength-list-done>span{font-size:14px}.strength-manage{margin:5px 2px 10px;font-size:13px;color:#bfd5ea}.strength-manage summary{cursor:pointer;padding:7px 3px}.strength-saved{color:#86d4ae;margin:10px 0 0;font-weight:700}#strengthSaveStatus:empty,#strengthWorkoutMessage:empty{display:none}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.6</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 10.7</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:16%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:79.445%;--y:33%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:79.445%;--y:67%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -562,6 +562,43 @@ function reportActivityCompare(current,prior){
  return metric('Skritt',current.steps,current.sd,prior.steps,prior.sd,'')+metric('Garmin-trening',current.minutes,current.ad,prior.minutes,prior.ad,' min')+(incomplete?'<p class="muted">Søylene viser registrerte summer. Manglende dager kan gjøre ukene ulike å sammenligne.</p>':'')+best;
 }
 
+function reportStrengthStats(start,end,sourceRows){
+ const sessions=sourceRows.filter(r=>r.type==='training'&&r.date>=start&&r.date<end&&Array.isArray(r.strengthExercises)).map(r=>({...r,exercises:r.strengthExercises.map(e=>({...e,results:strengthSetResults(e)})).filter(e=>e.results.length)})).filter(r=>r.exercises.length).sort((a,b)=>a.date.localeCompare(b.date)||String(a.startedAt||'').localeCompare(String(b.startedAt||'')));
+ const exercises=sessions.flatMap(r=>r.exercises);
+ return {sessions,minutes:Math.round(sessions.reduce((n,r)=>n+Math.max(0,num(r.minutes)),0)),exercises:exercises.length,sets:exercises.reduce((n,e)=>n+e.results.length,0),partial:exercises.filter(e=>!strengthAllSetsDone(e)).length};
+}
+function reportStrengthDay(d){return new Date(d+'T12:00:00').toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}
+function reportStrengthHtml(stats){
+ if(!stats.sessions.length)return '<p class="muted">Ingen detaljerte styrkeøkter registrert denne uken.</p>';
+ const line=(l,v)=>'<div class="dash-line"><span>'+esc(l)+'</span><strong>'+esc(v)+'</strong></div>',heading=t=>'<div class="report-compare-title">'+esc(t)+'</div>';
+ const cards=(a,b)=>'<div class="report-strength-cards">'+[a,b].map(([label,value])=>'<div class="report-weight"><span class="muted">'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';
+ const uniform=e=>{const w=e.results[0]?.weight;return e.results.every(r=>r.weight===w)?w:null};
+ let html=cards(['Treningsøkter',fmt(stats.sessions.length)],['Treningstid',fmt(stats.minutes)+' min'])+cards(['Øvelser loggført',fmt(stats.exercises)],['Utførte sett',fmt(stats.sets)]);
+ if(stats.partial)html+='<p class="muted">'+fmt(stats.partial)+' øvelse(r) delvis utført.</p>';
+ const byExercise=new Map();
+ for(const session of stats.sessions){
+  html+=heading(reportStrengthDay(session.date))+'<p class="muted">'+(num(session.minutes)>0?fmt(session.minutes)+' minutter':'Varighet ikke registrert')+'</p>';
+  for(const e of session.exercises){
+   const w=uniform(e),same=e.results.every(r=>r.weight===e.results[0].weight);
+   const label=e.name+(same&&w!=null?' · '+fmt(w)+' kg':'');
+   html+=heading(label);
+   const validReps=e.results.every(r=>Number.isInteger(r.reps)&&r.reps>=0);
+   const detail=same?e.results.map(r=>Number.isFinite(r.reps)?fmt(r.reps):'–').join(' / ')+' reps':e.results.map(r=>(r.weight==null?'–':fmt(r.weight)+' kg')+' × '+(Number.isFinite(r.reps)?fmt(r.reps):'–')).join(' / ');
+   const counts=fmt(e.results.length)+(e.results.length===1?' sett':' sett')+(strengthAllSetsDone(e)?'':' av '+fmt(e.sets));
+   html+='<p class="muted">'+esc(counts+' · '+detail)+'</p>';
+   if(same&&validReps){const k=e.exerciseId||e.name,arr=byExercise.get(k)||[];arr.push({date:session.date,name:e.name,weight:w,count:e.results.length,reps:e.results.reduce((n,r)=>n+r.reps,0)});byExercise.set(k,arr)}
+  }
+ }
+ for(const a of byExercise.values()){
+  const last=a[a.length-1],first=a.find(x=>x.date!==last.date&&x.weight===last.weight&&x.count===last.count);
+  if(!first)continue;
+  const max=Math.max(1,first.reps,last.reps),diff=last.reps-first.reps;
+  const bar=(x,current)=>line(reportStrengthDay(x.date),fmt(x.reps)+' repetisjoner')+'<div class="report-compare-track'+(current?' current':'')+'"><i style="width:'+(100*x.reps/max)+'%"></i></div>';
+  html+=heading('Utvikling i '+last.name)+bar(first,false)+bar(last,true)+'<p class="muted">'+esc((diff===0?'Samme antall repetisjoner':fmt(Math.abs(diff))+(diff>0?' flere':' færre')+' repetisjoner')+' med samme antall sett'+(last.weight!=null?' og samme vekt ('+fmt(last.weight)+' kg).':'.'))+'</p>';
+  break;
+ }
+ return html;
+}
 function reportShareModel(c,start,end,demo=false){
  const blocks=[],read=el=>el?.textContent.trim()||'';
  for(const section of c.querySelectorAll(':scope > section')){
@@ -573,7 +610,8 @@ function reportShareModel(c,start,end,demo=false){
    items.push({kind:'note',label:read(section.querySelector('.report-note'))});
   }else for(const el of section.children){
    if(el.classList.contains('dash-heading'))continue;
-   if(el.classList.contains('dash-line')||el.classList.contains('report-compare-line'))items.push({kind:'row',label:read(el.querySelector('span')),value:read(el.querySelector('strong'))});
+   if(el.classList.contains('report-strength-cards')){const cards=[...el.querySelectorAll('.report-weight')].map(box=>({label:read(box.querySelector('span')),value:read(box.querySelector('strong'))}));items.push({kind:'weights',cards,label:cards.map(w=>w.label+': '+w.value).join(' · ')})}
+   else if(el.classList.contains('dash-line')||el.classList.contains('report-compare-line'))items.push({kind:'row',label:read(el.querySelector('span')),value:read(el.querySelector('strong'))});
    else if(el.classList.contains('report-compare-track'))items.push({kind:'bar',value:Math.min(100,Math.max(0,parseFloat(el.querySelector('i')?.style.width)||0)),current:el.classList.contains('current')});
    else if(el.classList.contains('report-history-chart'))items.push({kind:'chart',geometry:[...el.querySelectorAll('path,circle,text')].map(n=>({tag:n.localName,attrs:Object.fromEntries([...n.attributes].map(a=>[a.name,a.value])),text:n.localName==='text'?n.textContent:''})),label:el.getAttribute('aria-label')||''});
    else if(el.classList.contains('report-compare-title'))items.push({kind:'sub',label:read(el)});
@@ -586,6 +624,49 @@ function reportShareModel(c,start,end,demo=false){
 }
 function reportShareText(model){
  return ['Helgesen Helse og Trening',(model.demo?'TESTRAPPORT – FIKTIVE TALL\n':'')+'Fredagsrapport '+model.start+' – '+model.end,...model.blocks.map(b=>b.title+'\n'+b.items.filter(x=>x.kind!=='bar').map(x=>x.label+(x.value!=null?': '+x.value:'')).join('\n'))].join('\n\n');
+}
+function reportShareLayout(g,items,usable=788){
+ const fonts=(size,bold=false)=>g.font=(bold?'700 ':'400 ')+size+'px system-ui, sans-serif';
+ const wrap=(str,width,size,bold=false)=>{fonts(size,bold);const lines=[];for(const word of String(str||'').split(/\s+/)){const last=lines[lines.length-1];if(last&&g.measureText(last+' '+word).width<=width)lines[lines.length-1]=last+' '+word;else lines.push(word)}return lines};
+  const lines=[];
+  for(const i of items){
+   if(i.kind==='bar'){lines.push({...i,h:20});continue}
+   if(i.kind==='chart'){lines.push({...i,h:Math.round(usable*142/340)+16});continue}
+   if(i.kind==='row'){
+    const v=String(i.value||'');fonts(27,true);const vw=g.measureText(v).width;
+    const stacked=vw>usable*.42,ls=wrap(i.label,stacked?usable:Math.max(240,usable-vw-32),26),vs=stacked?wrap(v,usable,27,true):[v];
+    lines.push({...i,ls,vs,stacked,h:Math.max(ls.length,stacked?0:vs.length)*34+(stacked?vs.length*35:0)+12});continue
+   }
+   if(i.kind==='hero'){lines.push({...i,h:132});continue}
+   if(i.kind==='weights'){lines.push({...i,h:110});continue}
+   const size=i.kind==='sub'?26:22,ls=wrap(i.label,usable,size,i.kind==='sub');lines.push({...i,ls,size,h:ls.length*(size+7)+9});
+  }
+
+ return lines;
+}
+function reportShareGroups(model,g){
+ const pages=[];let current=[],used=0;
+ const max=1320,overhead=121;
+ const flush=()=>{if(current.length)pages.push(current);current=[];used=0};
+ const height=i=>reportShareLayout(g,[i],788)[0].h;
+ for(const b of model.blocks){
+  const items=b.items.flatMap(i=>{
+   if(i.kind!=='note'||String(i.label).length<600)return [i];
+   const chunks=[];let chunk='';for(const w of String(i.label).split(/\s+/)){if(chunk.length+w.length>500&&chunk){chunks.push({...i,label:chunk});chunk=''}chunk+=(chunk?' ':'')+w}if(chunk)chunks.push({...i,label:chunk});return chunks;
+  });
+  const blockHeight=overhead+items.reduce((n,i)=>n+height(i),0);
+  const shareRemaining=b.title.includes('UKENS STYRKETRENING')&&used>0&&max-used>=450&&used+blockHeight>max;
+  if(blockHeight<=max&&!shareRemaining){if(used+blockHeight>max)flush();current.push({...b,items});used+=blockHeight;continue}
+  if(used&&!shareRemaining)flush();
+  let portion=[],size=overhead,part=0;
+  for(let j=0;j<items.length;j++){
+   const i=items[j],h=height(i),next=(i.kind==='sub'&&j+1<items.length)?height(items[j+1]):0;
+   if(portion.length&&used+size+h+next>max){current.push({...b,title:b.title+(part?' (forts.)':''),items:portion});used+=size;flush();portion=[];size=overhead;part++}
+   portion.push(i);size+=h;
+  }
+  if(portion.length){current.push({...b,title:b.title+(part?' (forts.)':''),items:portion});used+=size}
+ }
+ flush();return pages;
 }
 async function reportSharePage(model){
  const canvas=document.createElement('canvas');canvas.width=900;canvas.height=4000;
@@ -617,19 +698,7 @@ async function reportSharePage(model){
  draw('Helgesen Helse og Trening',left,y+30,36,'#f1f7ff',true);y+=55;
  if(model.demo){draw('TESTRAPPORT – FIKTIVE TALL',left,y+24,28,'#ffd1a3',true);y+=42}draw('Fredagsrapport · '+model.start+' – '+model.end,left,y+22,25,'#bfd5ea');y+=48;
  for(const b of model.blocks){
-  const lines=[];
-  for(const i of b.items){
-   if(i.kind==='bar'){lines.push({...i,h:20});continue}
-   if(i.kind==='chart'){lines.push({...i,h:Math.round(usable*142/340)+16});continue}
-   if(i.kind==='row'){
-    const v=String(i.value||'');fonts(27,true);const vw=g.measureText(v).width;
-    const stacked=vw>usable*.42,ls=wrap(i.label,stacked?usable:Math.max(240,usable-vw-32),26),vs=stacked?wrap(v,usable,27,true):[v];
-    lines.push({...i,ls,vs,stacked,h:Math.max(ls.length,stacked?0:vs.length)*34+(stacked?vs.length*35:0)+12});continue
-   }
-   if(i.kind==='hero'){lines.push({...i,h:132});continue}
-   if(i.kind==='weights'){lines.push({...i,h:110});continue}
-   const size=i.kind==='sub'?26:22,ls=wrap(i.label,usable,size,i.kind==='sub');lines.push({...i,ls,size,h:ls.length*(size+7)+9});
-  }
+  const lines=reportShareLayout(g,b.items,usable);
   const h=pad*2+45+lines.reduce((a,i)=>a+i.h,0);
   if(y+h>canvas.height-20)throw Error('Report page too tall');
   box(left,y,W-left*2,h,b.title.includes('UKENS RESULTAT')?'#284b70':'#233f60');
@@ -669,7 +738,7 @@ function reportPdfBytes(pages){
  const result=new Uint8Array(len);let at=0;for(const b of chunks){result.set(b,at);at+=b.length}return result;
 }
 async function reportSharePdf(model){
- const split=model.blocks.findIndex(b=>b.title.includes('AKTIVITET')),cut=split>0?split:Math.ceil(model.blocks.length/2),groups=[model.blocks.slice(0,cut),model.blocks.slice(cut)].filter(g=>g.length);
+ const g=document.createElement('canvas').getContext('2d');if(!g)throw Error('Canvas unavailable');const groups=reportShareGroups(model,g);
  const pages=[];for(let i=0;i<groups.length;i++)pages.push(await reportSharePage({...model,blocks:groups[i],page:i+1,pageCount:groups.length}));
  const bytes=reportPdfBytes(pages),blob=new Blob([bytes],{type:'application/pdf'}),name=(model.demo?'TEST-Fredagsrapport-':'Fredagsrapport-')+model.end+'.pdf';let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch{}return {file,blob,name};
 }
@@ -696,16 +765,18 @@ function reportShareSetup(c,start,end,demo=false){
 }
 
 function reportDemoData(){
- const end='2027-02-19',start=reportDay(end,-7);
- const values=[120,119.8,119.4,119.6,119.1,119.3,119.2,118.8];
- const weights=values.map((kg,i)=>({date:reportDay(end,(i-7)*7),kg}));
+ const end='2027-01-15',start=reportDay(end,-7);
+ const values=[120,119.2,118.8];
+ const weights=values.map((kg,i)=>({date:reportDay(end,(i-(values.length-1))*7),kg}));
  const steps=[5000,6000,4500,5200,6200,6400,5200,5800,6500,5700,7200,6600,9420,4980];
  const training=[0,30,0,30,0,30,0,0,25,0,30,20,45,0];
  const demoRows=steps.map((totalSteps,i)=>({type:'garmin',date:reportDay(end,i-14),daily:{data:{totalSteps}},activities:{data:training[i]?[{duration:training[i]*60}]:[]}}));
- demoRows.push({type:'training',date:reportDay(start,2),minutes:30});
+ const ex=(exerciseId,name,weight,reps)=>({exerciseId,name,weight,reps:Math.max(...reps),sets:reps.length,checkedSets:reps.map((_,i)=>i+1),setResults:reps.map((r,i)=>({set:i+1,weight,reps:r})),done:true});
+ const session=(day,minutes,exercises)=>({type:'training',name:'Styrketrening',date:day,minutes,strengthSession:true,strengthExercises:exercises});
+ demoRows.push(session(reportDay(start,3),35,[ex('bench','Benkpress',50,[10,10,9,8]),ex('shoulder','Skulderrotasjon',2.5,[10,10,8]),ex('pull','Nedtrekk',40,[12,12,10])]),session(reportDay(start,5),40,[ex('bench','Benkpress',50,[10,10,10,9]),ex('shoulder','Skulderrotasjon',2.5,[10,10,10]),ex('pull','Nedtrekk',40,[12,12,11])]),session(reportDay(start,-3),45,[ex('bench','Benkpress',50,[10,10,8,8])]));
  return {end,weights,rows:demoRows,goal:104,plan:.7};
 }
-function renderReports(){const c=$('content'),dates=reportDates();if(reportSelected!=='__demo__'&&!dates.includes(reportSelected))reportSelected=dates[0]||'__demo__';const isDemo=reportSelected==='__demo__',demo=isDemo?reportDemoData():null,reportRows=isDemo?demo.rows:rows,end=isDemo?demo.end:reportSelected,start=reportDay(end,-7),weights=isDemo?demo.weights:combinedWeights(),w=weights.find(x=>x.date===end),prev=weights.find(x=>x.date===start),goal=isDemo?demo.goal:Number(settings.target),plan=isDemo?demo.plan:Number(settings.loss);const current=reportActivityTotals(start,reportRows),prior=reportActivityTotals(reportDay(start,-7),reportRows),{steps,sd,minutes,sessions,ad}=current;const line=(l,v)=>'<div class="dash-line"><span>'+l+'</span><strong>'+v+'</strong></div>',val=(x,u)=>x===null?'–':fmt(x)+u,delta=prev?num(w.kg)-num(prev.kg):null;const section=(h,b)=>'<section><div class="dash-heading">'+h+'</div>'+b+'</section>';c.innerHTML='<section><label>Velg rapport<select id="reportDate">'+dates.map(d=>'<option value="'+esc(d)+'" '+(!isDemo&&d===end?'selected':'')+'>'+esc(d)+'</option>').join('')+'<option value="__demo__" '+(isDemo?'selected':'')+'>Testrapport – fiktive tall</option></select></label>'+(isDemo?'<div class="report-demo-banner">TEST – FIKTIVE TALL<br><small>Kun for å prøve rapport og deling. Ingen tall lagres.</small></div>':'')+'<strong>'+esc(start)+' – '+esc(end)+'</strong><div class="report-share"><button type="button" id="shareReportPdf" disabled>↗ Del fredagsrapport som PDF</button><button type="button" id="openReportPdf" class="secondary" disabled>Åpne PDF</button><button type="button" id="shareReportText" class="secondary">Del som tekst (SMS)</button><p id="reportShareStatus" class="muted" role="status">Gjør PDF klar …</p></div></section>'+reportVisual(prev,w)+section('⚖️ VEKTUTVIKLING',line('Forrige fredag',val(prev?num(prev.kg):null,' kg'))+line('Dagens veiing',val(num(w.kg),' kg'))+line('Vektendring','<span style="color:'+balanceColor(delta)+'">'+(delta>0?'+':'')+val(delta,' kg')+'</span>')+line('Planlagt nedgang (nåværende mål)',val((isDemo||settings.loss!=null&&settings.loss!=='')&&Number.isFinite(plan)?plan:null,' kg')))+section('📈 VEKTUTVIKLING OVER TID',reportWeightHistory(weights,end))+section('🏃 AKTIVITET',line('Registrerte skritt',val(sd?steps:null,''))+line('Skritt pr. registrert dag',val(sd?Math.round(steps/sd):null,''))+line('Garmin-økter',val(ad?sessions:null,''))+line('Garmin-trening',val(ad?Math.round(minutes):null,' min'))+line('Manuelt registrert trening',val(reportRows.filter(x=>x.type==='training'&&x.date>=start&&x.date<end).reduce((a,x)=>a+num(x.minutes),0),' min'))+'<p class="muted">Garmin og manuell trening vises separat for å unngå dobbelttelling.</p>'+((sd<7||ad<7)?'<p class="muted">Garmin-data: skritt '+sd+'/7 dager · økter '+ad+'/7 dager.</p>':'')+'')+section('📊 SAMMENLIGNET MED FORRIGE UKE',reportActivityCompare(current,prior))+section('🎯 VEIEN MOT MÅLET',line('Målvekt (nåværende)',val(goal>0?goal:null,' kg'))+line('Kilo igjen',val(goal>0?Math.max(0,num(w.kg)-goal):null,' kg'))+'<p class="muted">Følg utviklingen over flere uker.</p>');$('reportDate').onchange=()=>{reportSelected=$('reportDate').value;renderReports()};reportShareSetup(c,start,end,isDemo)}
+function renderReports(){const c=$('content'),dates=reportDates();if(reportSelected!=='__demo__'&&!dates.includes(reportSelected))reportSelected=dates[0]||'__demo__';const isDemo=reportSelected==='__demo__',demo=isDemo?reportDemoData():null,reportRows=isDemo?demo.rows:rows,end=isDemo?demo.end:reportSelected,start=reportDay(end,-7),weights=isDemo?demo.weights:combinedWeights(),w=weights.find(x=>x.date===end),prev=weights.find(x=>x.date===start),goal=isDemo?demo.goal:Number(settings.target),plan=isDemo?demo.plan:Number(settings.loss);const current=reportActivityTotals(start,reportRows),prior=reportActivityTotals(reportDay(start,-7),reportRows),strength=reportStrengthStats(start,end,reportRows),priorStrength=reportStrengthStats(reportDay(start,-7),start,reportRows),{steps,sd,minutes,sessions,ad}=current;const line=(l,v)=>'<div class="dash-line"><span>'+l+'</span><strong>'+v+'</strong></div>',val=(x,u)=>x===null?'–':fmt(x)+u,delta=prev?num(w.kg)-num(prev.kg):null;const section=(h,b)=>'<section><div class="dash-heading">'+h+'</div>'+b+'</section>';c.innerHTML='<section><label>Velg rapport<select id="reportDate">'+dates.map(d=>'<option value="'+esc(d)+'" '+(!isDemo&&d===end?'selected':'')+'>'+esc(d)+'</option>').join('')+'<option value="__demo__" '+(isDemo?'selected':'')+'>Testrapport – fiktive tall</option></select></label>'+(isDemo?'<div class="report-demo-banner">TEST – FIKTIVE TALL<br><small>Kun for å prøve rapport og deling. Ingen tall lagres.</small></div>':'')+'<strong>'+esc(start)+' – '+esc(end)+'</strong><div class="report-share"><button type="button" id="shareReportPdf" disabled>↗ Del fredagsrapport som PDF</button><button type="button" id="openReportPdf" class="secondary" disabled>Åpne PDF</button><button type="button" id="shareReportText" class="secondary">Del som tekst (SMS)</button><p id="reportShareStatus" class="muted" role="status">Gjør PDF klar …</p></div></section>'+reportVisual(prev,w)+section('⚖️ VEKTUTVIKLING',line('Forrige fredag',val(prev?num(prev.kg):null,' kg'))+line('Dagens veiing',val(num(w.kg),' kg'))+line('Vektendring','<span style="color:'+balanceColor(delta)+'">'+(delta>0?'+':'')+val(delta,' kg')+'</span>')+line('Planlagt nedgang (nåværende mål)',val((isDemo||settings.loss!=null&&settings.loss!=='')&&Number.isFinite(plan)?plan:null,' kg')))+section('📈 VEKTUTVIKLING OVER TID',reportWeightHistory(weights,end))+section('🏃 AKTIVITET',line('Registrerte skritt',val(sd?steps:null,''))+line('Skritt pr. registrert dag',val(sd?Math.round(steps/sd):null,''))+line('Garmin-økter',val(ad?sessions:null,''))+line('Garmin-trening',val(ad?Math.round(minutes):null,' min'))+line('Annen manuelt registrert trening',val(reportRows.filter(x=>x.type==='training'&&!x.strengthSession&&!Array.isArray(x.strengthExercises)&&x.date>=start&&x.date<end).reduce((a,x)=>a+num(x.minutes),0),' min'))+'<p class="muted">Garmin og manuell trening vises separat for å unngå dobbelttelling.</p>'+((sd<7||ad<7)?'<p class="muted">Garmin-data: skritt '+sd+'/7 dager · økter '+ad+'/7 dager.</p>':'')+'')+section('🏋️ UKENS STYRKETRENING',reportStrengthHtml(strength))+section('📊 SAMMENLIGNET MED FORRIGE UKE',reportActivityCompare(current,prior)+((strength.sessions.length||priorStrength.sessions.length)?'<div class="report-compare-title">Styrketrening loggført</div>'+line('Forrige uke',fmt(priorStrength.minutes)+' min')+line('Denne uken',fmt(strength.minutes)+' min'):'') )+section('🎯 VEIEN MOT MÅLET',line('Målvekt (nåværende)',val(goal>0?goal:null,' kg'))+line('Kilo igjen',val(goal>0?Math.max(0,num(w.kg)-goal):null,' kg'))+'<p class="muted">Følg utviklingen over flere uker.</p>');$('reportDate').onchange=()=>{reportSelected=$('reportDate').value;renderReports()};reportShareSetup(c,start,end,isDemo)}
 $('reportOpen').onclick=()=>{dismissReport();openReports(reportFriday())};$('reportLater').onclick=dismissReport;
 
 function openFoodPhoto(){
