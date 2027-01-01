@@ -202,7 +202,7 @@ main:has(#page[data-view="more"]:not([hidden]))>#status{display:none}
 .report-goal-date strong{color:#a8d5f5}
 .report-goal-note{font-size:12px;margin:5px 0 0}
 .food-save-actions{display:grid;gap:7px;margin-top:10px}.food-save-actions button{width:100%;margin:0;white-space:normal;text-align:center;min-height:44px}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 12.5</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 12.6</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:13.5%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:78.54%;--y:27.24%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:85.58%;--y:58.12%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -793,7 +793,7 @@ async function reportSharePage(model){
  let y=32;
  g.fillStyle='#142b49';g.fillRect(0,0,W,canvas.height);
  draw('Helgesen Helse og Trening',left,y+30,36,'#f1f7ff',true);y+=55;
- if(model.ongoing){draw('FORELØPIG RAPPORT – t.o.m. '+model.asOf,left,y+24,28,'#ffd1a3',true);y+=42}draw('Fredagsrapport · '+model.start+' – '+model.end,left,y+22,25,'#bfd5ea');y+=48;
+ if(model.ongoing){draw('FORELØPIG RAPPORT – t.o.m. '+model.asOf,left,y+24,28,'#ffd1a3',true);y+=42}draw(model.startReport?'STARTRAPPORT · '+model.start:'Fredagsrapport · '+model.start+' – '+model.end,left,y+22,25,'#bfd5ea',!!model.startReport);y+=48;
  for(const b of model.blocks){
   const lines=reportShareLayout(g,b.items,usable);
   const h=pad*2+45+lines.reduce((a,i)=>a+i.h,0);
@@ -840,10 +840,10 @@ function reportPdfBytes(pages){
 async function reportSharePdf(model){
  const g=document.createElement('canvas').getContext('2d');if(!g)throw Error('Canvas unavailable');const groups=reportShareGroups(model,g);
  const pages=[];for(let i=0;i<groups.length;i++)pages.push(await reportSharePage({...model,blocks:groups[i],page:i+1,pageCount:groups.length}));
- const bytes=reportPdfBytes(pages),blob=new Blob([bytes],{type:'application/pdf'}),name=(model.ongoing?'Forelopig-fredagsrapport-':'Fredagsrapport-')+model.end+'.pdf';let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch{}return {file,blob,name};
+ const bytes=reportPdfBytes(pages),blob=new Blob([bytes],{type:'application/pdf'}),name=(model.startReport?'Startrapport-':model.ongoing?'Forelopig-fredagsrapport-':'Fredagsrapport-')+model.end+'.pdf';let file=null;try{file=new File([blob],name,{type:'application/pdf'})}catch{}return {file,blob,name};
 }
-function reportShareSetup(c,start,end,ongoing=false){
- const model=reportShareModel(c,start,end,ongoing),text=reportShareText(model),shareTitle=(ongoing?'Foreløpig – ':'')+'Fredagsrapport '+end;
+function reportShareSetup(c,start,end,ongoing=false,customModel=null){
+ const model=customModel||reportShareModel(c,start,end,ongoing),text=reportShareText(model),shareTitle=model.startReport?'Startrapport '+start:(ongoing?'Foreløpig – ':'')+'Fredagsrapport '+end;
  const share=$('shareReportPdf'),plain=$('shareReportText'),msg=$('reportShareStatus'),openPdf=$('openReportPdf');let exported=null,previewUrl='';
  const note=t=>{msg.textContent=t};
  const shareText=async()=>{
@@ -853,24 +853,69 @@ function reportShareSetup(c,start,end,ongoing=false){
    await navigator.clipboard.writeText(text);note('Rapporten er kopiert. Lim den inn i en melding.');
   }catch(e){if(e.name!=='AbortError')note('Kunne ikke åpne deling. Prøv på nytt.')}
  };
- plain.onclick=shareText;
+ if(plain)plain.onclick=shareText;
 
 
  const preview=()=>{if(!exported)return;if(!previewUrl)previewUrl=URL.createObjectURL(exported.blob);const a=document.createElement('a');a.href=previewUrl;a.target='_blank';a.rel='noopener';a.click();note('Bruk delingsknappen i PDF-visningen for å sende filen i Meldinger.')};
  openPdf.onclick=preview;
  const sharePdf=async()=>{if(!exported)return;try{if(exported.file&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[exported.file]}))){await navigator.share({files:[exported.file],title:shareTitle});return}preview()}catch(e){if(e.name!=='AbortError')preview()}};
- const prepare=()=>reportSharePdf(model).then(f=>{if(!share.isConnected)return;exported=f;share.disabled=false;share.onclick=sharePdf;share.textContent=ongoing?'↗ Del foreløpig rapport som PDF':'↗ Del fredagsrapport som PDF';openPdf.disabled=false;note('PDF klar. Velg mottaker selv.')}).catch(()=>{if(!share.isConnected)return;share.disabled=false;share.textContent='Prøv å lage PDF på nytt';share.onclick=()=>{share.disabled=true;note('Gjør PDF klar …');prepare()};note('PDF kunne ikke lages. Trykk for å prøve igjen.')});
+ const prepare=()=>reportSharePdf(model).then(f=>{if(!share.isConnected)return;exported=f;share.disabled=false;share.onclick=sharePdf;share.textContent=model.startReport?'↗ Del startrapport som PDF':ongoing?'↗ Del foreløpig rapport som PDF':'↗ Del fredagsrapport som PDF';openPdf.disabled=false;note('PDF klar. Velg mottaker selv.')}).catch(()=>{if(!share.isConnected)return;share.disabled=false;share.textContent='Prøv å lage PDF på nytt';share.onclick=()=>{share.disabled=true;note('Gjør PDF klar …');prepare()};note('PDF kunne ikke lages. Trykk for å prøve igjen.')});
  prepare();
 
 }
 
+
+const START_REPORT_ID='start-report-2027';
+const startReportDateLabel=d=>d?new Date(d+'T12:00:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'}):'Ikke beregnet';
+function startReportDefaults(){
+ const w=reportWeights().find(x=>x.date===REPORT_START),target=Number(settings.target),kg=Number(w?.kg),plan=w?energy(settings,kg):null;
+ const rate=plan?.target?plan.need-plan.target:0,remaining=kg-target;
+ const days=rate>0&&remaining>0?Math.ceil(Math.round(remaining*100)/100*7700/rate):null;
+ return {start:REPORT_START,kg:w&&Number.isFinite(kg)?kg:null,target:Number.isFinite(target)&&target>=30&&target<=350?target:null,goalDate:days!==null&&days<=3650?reportDay(REPORT_START,days):remaining<=0&&w&&target>0?REPORT_START:'',source:w?.source||'',person:auth.currentUser?.displayName||''};
+}
+function validStartReport(r){return r&&r.type==='startReport'&&r.date===REPORT_START&&Number.isFinite(r.kg)&&r.kg>=30&&r.kg<=350&&Number.isFinite(r.target)&&r.target>=30&&r.target<=350&&typeof r.goalDate==='string'&&(!r.goalDate||(/^\d{4}-\d{2}-\d{2}$/.test(r.goalDate)&&r.goalDate>=REPORT_START&&Number.isFinite(Date.parse(r.goalDate))))}
+function startReportModel(r){
+ const row=(label,value)=>({kind:'row',label,value}),note=label=>({kind:'note',label}),sub=label=>({kind:'sub',label}),remaining=Math.max(0,Math.round((r.kg-r.target)*10)/10),kg=n=>fmt(n)+' kg',dateText=startReportDateLabel;
+ return {startReport:true,start:r.date,end:r.date,ongoing:false,blocks:[
+ {title:'STARTVERDIER OG MÅL',items:[...(r.person?[sub(r.person)]:[]),{kind:'weights',cards:[{label:'Startvekt',value:kg(r.kg)},{label:'Målvekt',value:kg(r.target)}],label:'Startvekt: '+kg(r.kg)+' · Målvekt: '+kg(r.target)},note((r.source?r.source+' · ':'')+dateText(r.date)),row('Igjen til målvekt',kg(remaining))]},
+ {title:'ESTIMERT MÅLOPPNÅELSE VED START',items:[sub(dateText(r.goalDate)),note('Opprinnelig estimat, ikke en fast tidsfrist. Den løpende prognosen vises i fredagsrapportene.')]},
+ {title:'DATOER OG OPPFØLGING',items:[row('Oppstart / første veiing',dateText(r.date)),row('Neste fredagsveiing',dateText(reportDay(r.date,7))),note('Videre oppfølging: ukentlige fredagsrapporter med vektutvikling, styrketrening, mølle og turer med Shira.')]}
+ ]};
+}
+function renderStartReport(){
+ const c=$('content'),r=rows.find(x=>x.id===START_REPORT_ID);
+ const back='<section><button type="button" class="secondary" id="startReportBack" style="width:100%">← Til fredagsrapporter</button></section>';
+ const bindBack=()=>{$('startReportBack').onclick=()=>{reportSelected='__ongoing__';renderReports();window.scrollTo(0,0)}};
+ if(validStartReport(r)){
+  const model=startReportModel(r),kg=n=>fmt(n)+' kg';
+  c.innerHTML=back+'<section><div class="report-kicker">🏁 STARTRAPPORT 2027</div>'+(r.person?'<strong>'+esc(r.person)+'</strong>':'')+'<p class="muted">'+esc(startReportDateLabel(r.date))+' · Lagret startgrunnlag</p><div class="report-strength-cards"><div class="report-weight"><span>Startvekt</span><strong>'+kg(r.kg)+'</strong></div><div class="report-weight"><span>Målvekt</span><strong>'+kg(r.target)+'</strong></div></div><p class="muted">'+esc(r.source||'Startveiing')+'</p><div class="dash-line"><span>Igjen til målvekt</span><strong>'+kg(Math.max(0,Math.round((r.kg-r.target)*10)/10))+'</strong></div><div class="home-goal-date"><div class="muted">Estimert måloppnåelse ved start</div><div class="report-big">'+esc(startReportDateLabel(r.goalDate))+'</div></div><p class="muted">Opprinnelig estimat, ikke en fast tidsfrist.</p></section><section><div class="dash-heading">DATOER OG OPPFØLGING</div><div class="dash-line"><span>Startdato</span><strong>'+esc(startReportDateLabel(r.date))+'</strong></div><div class="dash-line"><span>Neste fredagsveiing</span><strong>'+esc(startReportDateLabel(reportDay(r.date,7)))+'</strong></div></section><section><div class="report-share"><button type="button" id="shareReportPdf" disabled>↗ Del startrapport som PDF</button><button type="button" id="openReportPdf" class="secondary" disabled>Åpne PDF</button><p id="reportShareStatus" class="muted" role="status">Gjør PDF klar …</p></div></section>';
+  bindBack();reportShareSetup(c,r.date,r.date,false,model);return;
+ }
+ if(date()<REPORT_START){c.innerHTML=back+'<section><p>Startrapporten kan opprettes fra 1. januar 2027.</p></section>';bindBack();return}
+ if(r){c.innerHTML=back+'<section><p>Det lagrede startgrunnlaget kunne ikke leses. Ingen verdier er overskrevet.</p></section>';bindBack();return}
+ const d=startReportDefaults();
+ c.innerHTML=back+'<section><div class="report-kicker">🏁 STARTRAPPORT 2027</div><p>Kontroller de opprinnelige verdiene før de låses. Rapporten endres ikke ved nye veiinger.</p><form id="startReportForm"><label>Navn (valgfritt)<input name="person" maxlength="70" value="'+esc(d.person)+'"></label><label>Startdato<input type="date" value="'+REPORT_START+'" readonly></label><div class="grid"><label>Startvekt (kg)<input name="kg" type="number" min="30" max="350" step="0.1" required value="'+esc(d.kg??'')+'"></label><label>Målvekt (kg)<input name="target" type="number" min="30" max="350" step="0.1" required value="'+esc(d.target??'')+'"></label></div><label>Estimert måldato ved start<input name="goalDate" type="date" min="'+REPORT_START+'" value="'+esc(d.goalDate)+'"></label><button type="submit" style="width:100%">Lagre startrapport</button><p id="startSaveStatus" role="status" class="muted"></p></form></section>';
+ bindBack();const f=$('startReportForm'),msg=$('startSaveStatus'),button=f.querySelector('button');let busy=false;
+ f.onsubmit=async e=>{e.preventDefault();if(busy||auth.currentUser?.uid!==uid||!f.reportValidity())return;
+  const fd=new FormData(f),data={type:'startReport',date:REPORT_START,name:'Startrapport 2027',kg:Number(fd.get('kg')),target:Number(fd.get('target')),goalDate:String(fd.get('goalDate')||''),source:Number(fd.get('kg'))===d.kg?d.source:'Manuell',person:String(fd.get('person')||'').trim().slice(0,70),createdAt:new Date().toISOString()};
+  if(!validStartReport(data))return;
+  if(!confirm('Lagre dette som det opprinnelige startgrunnlaget? Verdiene låses.'))return;
+  busy=true;button.disabled=true;msg.textContent='Lagrer …';
+  try{const saved=await runTransaction(db,async tx=>{const rf=ref(START_REPORT_ID),existing=await tx.get(rf);if(existing.exists())return existing.data();tx.set(rf,data);return data});
+   if(auth.currentUser?.uid!==uid)return;rows=[...rows.filter(x=>x.id!==START_REPORT_ID),{...saved,id:START_REPORT_ID}];
+   if(active==='reports'&&reportSelected==='__start__')renderStartReport();status('Startrapport lagret og synkronisert');
+  }catch(e){msg.textContent='Kunne ikke lagre startrapport. Prøv på nytt.'}finally{busy=false;button.disabled=false}
+ };
+}
+
 function renderReports(){
  const c=$('content'),today=date();
+ if(reportSelected==='__start__'){renderStartReport();return}
  if(today<REPORT_START){reportSelected='';c.innerHTML='<section><strong>En ny start 1. januar 2027</strong><p>Registrer første veiing 1. januar. Den blir utgangspunktet for ukesrapportene.</p><p class="muted">Første ordinære fredagsrapport: 8. januar 2027. Registreringer før 1. januar tas ikke med i ukesrapportene.</p></section>';return}
  const dates=reportDates();
  if(reportSelected!=='__ongoing__'&&!dates.includes(reportSelected))reportSelected=dates.includes(today)?today:'__ongoing__';
  const isOngoing=reportSelected==='__ongoing__',reportRows=rows.filter(x=>x.date>=REPORT_START&&x.date<=today),end=isOngoing?reportDay(reportFriday(),7):reportSelected,start=reportDay(end,-7),weights=reportWeights(),w=isOngoing?null:weights.find(x=>x.date===end),prev=weights.find(x=>x.date===start);
- const strength=reportStrengthStats(start,end,reportRows),molle=reportMolleStats(start,end,reportRows),shira=reportShiraStats(start,end,reportRows);const section=(h,b)=>'<section><div class="dash-heading">'+h+'</div>'+b+'</section>';c.innerHTML='<section><label>Velg rapport<select id="reportDate"><option value="__ongoing__" '+(isOngoing?'selected':'')+'>Pågående uke – foreløpig rapport</option>'+dates.map(d=>'<option value="'+esc(d)+'" '+(!isOngoing&&d===end?'selected':'')+'>'+esc(d)+'</option>').join('')+'</select></label>'+(isOngoing?'<div class="report-demo-banner">FORELØPIG RAPPORT<br><small>Registreringer til og med '+esc(date())+'. Avsluttes neste fredag.</small></div>':'')+'<strong>'+esc(start)+' – '+esc(end)+'</strong>'+'<div class="report-share"><button type="button" id="shareReportPdf" disabled>↗ Del fredagsrapport som PDF</button><button type="button" id="openReportPdf" class="secondary" disabled>Åpne PDF</button><button type="button" id="shareReportText" class="secondary">Del som tekst (SMS)</button><p id="reportShareStatus" class="muted" role="status">Gjør PDF klar …</p></div></section>'+reportVisual(prev,w,isOngoing,isOngoing?today:end)+section('🏋️ UKENS STYRKETRENING',reportStrengthHtml(strength))+section('🏃 UKENS MØLLETRENING',reportMolleHtml(molle))+section('🐾 TUR MED SHIRA',reportShiraHtml(shira));$('reportDate').onchange=()=>{reportSelected=$('reportDate').value;renderReports()};reportShareSetup(c,start,end,isOngoing)}
+ const strength=reportStrengthStats(start,end,reportRows),molle=reportMolleStats(start,end,reportRows),shira=reportShiraStats(start,end,reportRows);const section=(h,b)=>'<section><div class="dash-heading">'+h+'</div>'+b+'</section>';c.innerHTML='<section><label>Velg rapport<select id="reportDate"><option value="__ongoing__" '+(isOngoing?'selected':'')+'>Pågående uke – foreløpig rapport</option>'+dates.map(d=>'<option value="'+esc(d)+'" '+(!isOngoing&&d===end?'selected':'')+'>'+esc(d)+'</option>').join('')+'</select></label><button type="button" id="openStartReport" class="secondary" style="width:100%">🏁 Startrapport</button>'+(isOngoing?'<div class="report-demo-banner">FORELØPIG RAPPORT<br><small>Registreringer til og med '+esc(date())+'. Avsluttes neste fredag.</small></div>':'')+'<strong>'+esc(start)+' – '+esc(end)+'</strong>'+'<div class="report-share"><button type="button" id="shareReportPdf" disabled>↗ Del fredagsrapport som PDF</button><button type="button" id="openReportPdf" class="secondary" disabled>Åpne PDF</button><button type="button" id="shareReportText" class="secondary">Del som tekst (SMS)</button><p id="reportShareStatus" class="muted" role="status">Gjør PDF klar …</p></div></section>'+reportVisual(prev,w,isOngoing,isOngoing?today:end)+section('🏋️ UKENS STYRKETRENING',reportStrengthHtml(strength))+section('🏃 UKENS MØLLETRENING',reportMolleHtml(molle))+section('🐾 TUR MED SHIRA',reportShiraHtml(shira));$('reportDate').onchange=()=>{reportSelected=$('reportDate').value;renderReports()};$('openStartReport').onclick=()=>{reportSelected='__start__';renderReports();window.scrollTo(0,0)};reportShareSetup(c,start,end,isOngoing)}
 $('reportOpen').onclick=()=>{dismissReport();openReports(reportFriday())};$('reportLater').onclick=dismissReport;
 
 function openFoodPhoto(){
