@@ -235,7 +235,7 @@ main:has(#page[data-view="more"]:not([hidden]))>#status{display:none}
 .food-history-day{border-top:1px solid #526f91;padding:5px 0}
 .food-history-day>summary::before{content:'▸'}.food-history-day[open]>summary::before{content:'▾'}
 .food-history-day>summary span{flex:1;min-width:0}.food-history-day>summary small{color:#bfd5ea;font-weight:400;text-align:right}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 13.6</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 13.7</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:13.5%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:78.54%;--y:27.24%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:85.58%;--y:58.12%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -1030,6 +1030,20 @@ function loadOfficialFoods(){if(officialFoodPromise)return officialFoodPromise;o
 
 /* Compose editable example portions from separately identified foods. */
 const mealIngredientDefaults=[
+ [/^(?:(?:stekt|ovnsstekt|tilberedt) )?(?:svine ?ribbe|ribbe[n]?|familieribbe|tykk ribbe|tykkribbe|tynn ribbe)(?: stekt)?$/, 'Ribbe, stekt',385,150],
+ [/^medister ?kak(?:e|er|en|ene)(?: stekt[e]?)?$/, 'Medisterkaker, stekt',280,70],
+ [/^(?:jule ?pøls(?:e|er|en|ene)|medister ?pøls(?:e|er|en|ene))$/, 'Julepølse / medisterpølse',242,80],
+ [/^(?:hvit[e]? pøls(?:e|er|en|ene)|hvitpøls(?:e|er))$/, 'Julepølse (antatt type)',242,80],
+ [/^surkål(?: kjøpt)?$/, 'Surkål',29,100],
+ [/^rødkål$/, 'Rødkål',21,100],
+ [/^pinnekjøtt$/, 'Pinnekjøtt, tilberedt',411,150],
+ [/^(?:kålrotstappe|kålrotmos|rotmos)$/, 'Kålrotstappe',66,150],
+ [/^ertestuing$/, 'Ertestuing',105,100],
+ [/^riskrem$/, 'Riskrem',167,150],
+ [/^ribbe ?saus$/, 'Ribbesaus',69,60],
+ [/^hvit saus$/, 'Hvit saus',115,60],
+ [/^grønnsaker$/, 'Grønnsaker, blandet',50,100],
+ [/^(?:gulost|ost|hvitost)$/, 'Gulost (antatt type)',350,10],
  [/^(?:stekt |ovnsstekt |kokt |grillet )?kalkun(?:filet|bryst)?$/, 'Kalkunfilet, tilberedt',135,150],
  [/^(?:kokt[e]? |bakt[e]? )?potet(?:er|en|ene)?$/, 'Poteter, kokte',80,180],
  [/^(?:grønne |kokte )?erter$/, 'Grønne erter',80,80],
@@ -1049,21 +1063,59 @@ const mealIngredientDefaults=[
 function mealParts(query){
  return String(query).trim().replace(/\bf\s*\.\s*eks\s*\.?/gi,'').replace(/\s+(?:for eksempel|f eks)\s+/gi,' ').split(/\s+(?:med|og|samt)\s+|\s*\+\s*|,(?!\d)/i).map(x=>x.trim()).filter(Boolean);
 }
+// Shared everyday spelling and synonym lookup; uncertain fuzzy matches are never silently chosen.
+const mealSearchAliases=[
+ ['ribbe','ribben','svineribbe','svine ribbe','juleribbe','tynnribbe','tynn ribbe','ribba','familieribbe','tykkribbe'],
+ ['medisterkaker','medisterkake','medister kakene','medisterkakene'],
+ ['julepølse','julepølser','medisterpølse','medisterpølser'],
+ ['hvite pølser','hvit pølse','hvitpølse','hvitpølser'],
+ ['surkål'],['rødkål'],['pinnekjøtt'],['kålrotstappe','kålrabistappe','rotmos','kålrotmos'],['ertestuing'],['riskrem'],['ribbesaus'],
+ ['kalkunfilet','kalkun','kalkunbryst'],['poteter','potet','kokte poteter','potetene'],['erter','grønne erter'],
+ ['kyllingfilet','kylling','kyllingbryst'],['laks','laksefilet'],['torsk','torskefilet'],['svinefilet'],['ris','kokt ris'],
+ ['pasta','spagetti','spaghetti','makaroni'],['gulrøtter','gulrot'],['brokkoli'],['salat'],['brun saus','brunsaus'],['fløtesaus','fløte saus'],['hvit saus'],['saus'],['grønnsaker'],['gulost','hvitost','ost']
+];
+function foodKey(s){return foodNorm(s).replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,'')}
+function foodEditDistance(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]
+}
+function mealLookupIngredient(q,allowFuzzy=true){
+ const preset=mealIngredientDefaults.find(x=>x[0].test(q));
+ if(preset)return {name:preset[1],density:preset[2],unit:'g',amount:preset[3],source:'Appens grove anslag'};
+ const local=favoriteCatalog.find(x=>foodNorm(x[0])===q);
+ if(local)return {name:local[0],density:Number(local[1]),unit:local[2],amount:Number(local[3]),source:'Appens grove anslag'};
+ const official=officialFoods.filter(x=>foodNorm(x.name)===q||foodNorm(x.name).startsWith(q+' ')).sort((a,b)=>Number(foodNorm(b.name)===q)-Number(foodNorm(a.name)===q)||a.name.length-b.name.length)[0];
+ if(official)return {name:official.name,density:official.kcal,unit:'g',amount:100,source:'Matvaretabellen'};
+ if(!allowFuzzy)return null;
+ const key=foodKey(q);if(key.length<4||key.length>80)return null;
+ const groups=[...mealSearchAliases,...favoriteCatalog.map(x=>[x[0]])], candidates=new Map();
+ for(const aliases of groups){
+  const candidate=mealLookupIngredient(foodNorm(aliases[0]),false);if(!candidate)continue;
+  const distance=Math.min(...aliases.map(a=>foodEditDistance(key,foodKey(a))));
+  const id=foodKey(candidate.name),prior=candidates.get(id);if(!prior||distance<prior.distance)candidates.set(id,{candidate,distance});
+ }
+ const limit=key.length>=9?2:1;
+ // Search the available food table as well, using primary names rather than unrelated keywords.
+ const localBest=Math.min(Infinity,...[...candidates.values()].map(x=>x.distance));
+ if(localBest>limit){
+  for(const f of officialFoods){
+   const names=[foodNorm(f.name),foodNorm(f.name.split(',')[0])],distance=Math.min(...names.map(n=>{const k=foodKey(n);return Math.abs(k.length-key.length)>limit?Infinity:foodEditDistance(key,k)}));
+   if(distance>limit)continue;
+   const candidate={name:f.name,density:f.kcal,unit:'g',amount:100,source:'Matvaretabellen'};
+   const id=foodKey(candidate.name),prior=candidates.get(id);if(!prior||distance<prior.distance)candidates.set(id,{candidate,distance});
+  }
+ }
+ const ranked=[...candidates.values()].sort((a,b)=>a.distance-b.distance),best=ranked[0];
+ if(!best||best.distance>limit||ranked[1]?.distance===best.distance)return null;
+ return {...best.candidate,source:best.candidate.source+' – tolket fra '+q};
+}
 function mealIngredient(part){
  let raw=part.trim(),amount=null,unit=null,m=raw.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|gram|ml|dl)\s+(.+)$/i);
  if(m){amount=Number(m[1].replace(',','.'));unit=m[2].toLowerCase();raw=m[3]}
  else if((m=raw.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(kg|g|gram|ml|dl)$/i))){raw=m[1];amount=Number(m[2].replace(',','.'));unit=m[3].toLowerCase()}
  if(unit==='kg'){amount*=1000;unit='g'}if(unit==='gram')unit='g';if(unit==='dl'){amount*=100;unit='ml'}
  const q=foodNorm(raw).replace(/^(kalkunfilet|kyllingfilet|svinefilet|laks|torsk) tilberedt$/,'$1').replace(/^poteter kokte$/,'poteter');if(!q)return null;
- const preset=mealIngredientDefaults.find(x=>x[0].test(q));
- let item;
- if(preset)item={name:preset[1],density:preset[2],unit:'g',amount:preset[3],source:'Appens grove anslag'};
- else {
- const local=favoriteCatalog.find(x=>foodNorm(x[0])===q);
- const official=officialFoods.filter(x=>foodNorm(x.name)===q||foodNorm(x.name).startsWith(q+' ')).sort((a,b)=>Number(foodNorm(b.name)===q)-Number(foodNorm(a.name)===q)||a.name.length-b.name.length)[0];
- if(local)item={name:local[0],density:Number(local[1]),unit:local[2],amount:Number(local[3]),source:'Appens grove anslag'};
- else if(official)item={name:official.name,density:official.kcal,unit:'g',amount:100,source:'Matvaretabellen'};
- }
+ const item=mealLookupIngredient(q);
  if(!item||!Number.isFinite(item.density)||!Number.isFinite(item.amount)||unit&&unit!==item.unit)return null;
  if(amount!==null){if(!Number.isFinite(amount)||amount<=0||amount>10000)return null;item.amount=amount}
  return item;
@@ -1090,6 +1142,7 @@ function renderMealPortionEditor(form,choice,compact=false){
   const row=create('div','meal-portion-row');
   const top=create('div','meal-portion-heading');const title=create('strong','',item.name);title.title=item.source;
   const output=create('strong','meal-portion-kcal','–');top.append(title,output);row.append(top);
+  if(item.source.includes(' – tolket fra ')){const hint=create('small','muted','Tolket fra «'+item.source.split(' – tolket fra ')[1]+'»');row.append(hint)}
   const controls=create('div','meal-portion-controls');
   const input=create('input');input.type='number';input.inputMode='decimal';input.min='0';input.max='10000';input.step='any';input.value=String(item.amount);input.setAttribute('aria-label',item.name+' – mengde i '+item.unit);
   const minus=create('button','meal-step','−'),plus=create('button','meal-step','+');minus.type=plus.type='button';minus.setAttribute('aria-label','Reduser '+item.name+' med 10 '+item.unit);plus.setAttribute('aria-label','Øk '+item.name+' med 10 '+item.unit);
@@ -1131,6 +1184,7 @@ function mealChoices(query){
  const official=officialFoods.filter(x=>matches(x.name)||(!compound&&matches(x.name+' '+x.keywords))).sort((a,b)=>score(a.name)-score(b.name)||a.name.length-b.name.length);
  const external=official.slice(0,12).map(x=>({name:x.name+' (100 g)',kcal:Math.round(x.kcal),description:'Matvaretabellen 2026, Mattilsynet – per 100 g spiselig del. Ikke nødvendigvis én porsjon.'}));
  const local=choices.slice(0,Math.max(12,30-external.length));choices.splice(0,choices.length,...local,...external);
+ if(!choices.length&&!compound){const item=mealIngredient(query);if(item)choices.push({name:item.name,kcal:Math.round(item.density*item.amount/100),items:[item],description:'Omtrentlig mengde – kontroller matvaren.'})}
  if(!choices.length)choices.push({name:query.trim(),kcal:null,description:'Ingen sikre treff. Skriv inn et eget anslag.'});
  return choices.filter((x,i,a)=>a.findIndex(y=>foodNorm(y.name)===foodNorm(x.name)&&y.kcal===x.kcal)===i).slice(0,30);
 }
