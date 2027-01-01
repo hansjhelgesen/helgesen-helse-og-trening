@@ -221,7 +221,12 @@ main:has(#page[data-view="more"]:not([hidden]))>#status{display:none}
 #page[data-view="molle"] .molle-active .strength-wide{min-height:48px;padding:9px 6px;font-size:16px}
 #page[data-view="molle"] .molle-active .molle-stage{margin:7px 0;padding:10px}
 #page[data-view="molle"] .molle-active .muted{margin:6px 0;font-size:12px;line-height:1.3}
-</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 13.0</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
+#page[data-view="molle"] .molle-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+#page[data-view="molle"] .molle-edit-fields label{min-width:0;font-size:12px;color:#bfd5ea}
+#page[data-view="molle"] .molle-edit-fields input{font-size:16px;line-height:1.2;min-height:44px;margin:4px 0 0;text-align:center;font-weight:700;padding:7px 4px}
+#page[data-view="molle"] .molle-edit-stage{margin:7px 0;padding:9px}
+#page[data-view="molle"] #molleEditMessage{font-size:12px;margin:4px 0 7px}
+</style></head><body><main><header><h1>Helgesen Helse og Trening</h1><div class="header-sub"><p class="muted">Små steg mot et bedre liv · 13.1</p><div class="header-actions"><button class="secondary" id="backupHeader">Sikkerhetskopi</button><button class="secondary" id="logout">Logg ut</button></div></div></header><div id="status" role="status" class="muted"></div><section id="login"><h2>Logg inn</h2><form id="loginForm"><label>E-post<input type="email" id="email" required autocomplete="username"></label><label>Passord<input type="password" id="password" required autocomplete="current-password"></label><button>Logg inn</button></form></section><div id="app" hidden><div id="home"><section id="reportNotice" hidden><strong></strong><div class="line"><button id="reportOpen">📋 Fredagsrapport klar ›</button><button id="reportLater" class="secondary">Senere</button></div></section><section id="summary"></section><div id="functionWheel" aria-label="Funksjonshjul">
  <button type="button" id="homeMealSearch" class="wheel-button" style="--x:50%;--y:13.5%" aria-label="Søk og registrer mat og drikke"><span class="wheel-icon" aria-hidden="true">🔍</span><span>Søk mat<br>og drikke</span></button>
  <button type="button" id="quickvoice" class="wheel-button" style="--x:78.54%;--y:27.24%" aria-label="Fortell hva du spiste"><span class="wheel-icon" aria-hidden="true">🎙️</span><span>Fortell hva<br>du spiste</span></button>
  <button type="button" id="quickphoto" class="wheel-button" style="--x:85.58%;--y:58.12%" aria-label="Ta bilde av maten"><span class="wheel-icon" aria-hidden="true">📷</span><span>Ta bilde<br>av maten</span></button>
@@ -1020,7 +1025,7 @@ function renderFavoriteSearch(){const c=$('content');$('heading').textContent='S
 
 /* Reusable treadmill plan, measured elapsed time and completed sessions. */
 const mollePlanId='treadmill-plan',molleDraftId='treadmill-active';
-let molleView='plan',molleLocal=null,molleBusy=false,molleError='';
+let molleView='plan',molleLocal=null,molleBusy=false,molleError='',molleStoppedEdit=null;
 const molleDraft=()=>rows.find(x=>x.id===molleDraftId&&x.type==='treadmillDraft');
 const molleBlank=()=>({speed:'',incline:'',minutes:''});
 const molleSavedPlan=()=>rows.find(x=>x.id===mollePlanId&&x.type==='treadmillPlan')?.segments||[];
@@ -1043,7 +1048,31 @@ function molleActual(segments,seconds){let left=Math.max(0,seconds);return segme
 function molleDistance(segments){return segments.reduce((n,x)=>n+num(x.speed)*num(x.seconds)/3600,0)}
 function molleAverage(segments,k){const total=molleTotal(segments);return total?segments.reduce((a,x)=>a+num(x[k])*num(x.seconds),0)/total:0}
 function mollePosition(segments,elapsed){let remaining=elapsed;for(let i=0;i<segments.length;i++){if(segments[i].seconds==null)return {i,remaining:null};if(remaining<segments[i].seconds)return {i,remaining:segments[i].seconds-remaining};if(i===segments.length-1)return {i,remaining:0};remaining-=segments[i].seconds}return {i:segments.length,remaining:0}}
-function molleRecord(d,now=Date.now()){const seconds=molleElapsed(d,now),segments=molleActual(d.segments,seconds);return {type:'training',name:'Tredemølle',date:d.date,minutes:seconds/60,km:Math.round(molleDistance(segments)*10000)/10000,note:'Mølleøkt · '+segments.length+' etapper',treadmillSession:true,treadmillSegments:segments,seconds,startedAt:d.startedAt,finishedAt:(!d.runningSince&&d.stoppedAt)||new Date(now).toISOString()}}
+function molleRecord(d,now=Date.now(),actual=null){const segments=actual===null?molleActual(d.segments,molleElapsed(d,now)):actual.filter(x=>x.seconds>0),seconds=molleTotal(segments);return {type:'training',name:'Tredemølle',date:d.date,minutes:seconds/60,km:Math.round(molleDistance(segments)*10000)/10000,note:'Mølleøkt · '+segments.length+' etapper',treadmillSession:true,treadmillSegments:segments,seconds,startedAt:d.startedAt,finishedAt:(!d.runningSince&&d.stoppedAt)||new Date(now).toISOString()}}
+function molleEditSeed(d){
+ const actual=molleActual(d.segments,molleElapsed(d));
+ return (actual.length?actual:[{...d.segments[0],seconds:0}]).map(x=>({speed:String(x.speed).replace('.',','),incline:String(x.incline).replace('.',','),minutes:String(Math.floor(x.seconds/60)),seconds:String(x.seconds%60)}));
+}
+function molleEditValidate(fields){
+ const result=fields.map(x=>({speed:molleParse(x.speed),incline:molleParse(x.incline),minutes:molleParse(x.minutes),seconds:molleParse(x.seconds)}));
+ if(result.some(x=>!Number.isFinite(x.speed)||x.speed<0||x.speed>30||!Number.isFinite(x.incline)||x.incline< -10||x.incline>40||!Number.isInteger(x.minutes)||x.minutes<0||x.minutes>9999||!Number.isInteger(x.seconds)||x.seconds<0||x.seconds>59))return null;
+ return result.map(x=>({speed:x.speed,incline:x.incline,seconds:x.minutes*60+x.seconds}));
+}
+function molleEditKey(d){return d.sessionId+'|'+String(d.stoppedAt)+'|'+String(d.elapsedSeconds)}
+function molleEditFields(d){
+ const key=molleEditKey(d);
+ if(!molleStoppedEdit||molleStoppedEdit.key!==key)molleStoppedEdit={key,fields:molleEditSeed(d)};
+ return molleStoppedEdit.fields;
+}
+function molleResumeSegments(d,actual){
+ const previous=molleActual(d.segments,molleElapsed(d));
+ return d.segments.map((x,i)=>{
+  const edited=actual[i];if(!edited)return x;
+  if(i!==actual.length-1)return edited;
+  const remaining=x.seconds==null?null:Math.max(0,x.seconds-(previous[i]?.seconds||0));
+  return {...edited,seconds:remaining===null?null:edited.seconds+remaining};
+ }).filter((x,i,all)=>i===all.length-1||x.seconds!==0);
+}
 async function molleAction(task){if(molleBusy)return;molleBusy=true;molleError='';$('content').querySelectorAll('button,input').forEach(el=>el.disabled=true);try{await task();status('Lagret og synkronisert')}catch(e){molleError='Kunne ikke lagre. Prøv igjen.';status(molleError)}finally{molleBusy=false;if(active==='molle')renderMolle()}}
 function molleReplace(id,data){rows=[...rows.filter(x=>x.id!==id),{...data,id}]}
 function molleStageDetail(x,i){return '<div class="molle-stage"><strong>Etappe '+(i+1)+'</strong><p>'+fmt(x.speed)+' km/t · '+fmt(x.incline)+' % stigning · '+molleDuration(x.seconds)+'</p></div>'}
@@ -1057,6 +1086,24 @@ function molleUpdateTimer(){
  $('mollePause').disabled=molleBusy;$('molleFinish').disabled=molleBusy||elapsed===0;
  $('content').querySelectorAll('[data-molle-stage]').forEach((div,i)=>{div.classList.toggle('active-stage',i===p.i);div.classList.toggle('done-stage',i<p.i)});
 }
+function renderMolleStopped(d,c,error){
+ const fields=molleEditFields(d);
+ const input=(i,k,label,mode)=>'<label>'+label+'<input type="text" inputmode="'+mode+'" autocomplete="off" data-molle-edit="'+i+'" data-key="'+k+'" value="'+esc(fields[i][k])+'" aria-label="Etappe '+(i+1)+': '+label+'"></label>';
+ c.innerHTML='<section class="molle-active"><div class="dash-line"><strong id="molleCurrentStage">Økt stoppet</strong><button id="molleHistory" class="secondary">📋 Logg</button></div><div class="molle-clock" id="molleEditClock">00:00:00</div><h3>Rediger utført økt</h3>'+fields.map((x,i)=>'<div class="molle-stage molle-edit-stage">'+(fields.length>1?'<strong>Etappe '+(i+1)+'</strong>':'')+'<div class="molle-edit-fields">'+input(i,'speed','Hastighet (km/t)','decimal')+input(i,'incline','Stigning (%)','decimal')+input(i,'minutes','Tid (min)','numeric')+input(i,'seconds','Sekunder','numeric')+'</div></div>').join('')+'<div class="dash-line"><span>Beregnet distanse</span><strong id="molleEditDistance">–</strong></div><p class="muted" id="molleEditMessage">Endringene gjelder bare denne økten.</p><button id="mollePause" class="secondary strength-wide">▶ Fortsett</button><button id="molleFinish" class="strength-wide">✓ Lagre og avslutt økt</button>'+error+'</section><button id="molleCancel" class="secondary molle-wide">Avbryt økt</button>';
+ function preview(){
+  const actual=molleEditValidate(fields),seconds=actual?molleTotal(actual):0;
+  $('molleEditClock').textContent=actual?molleClock(seconds):'–';
+  $('molleEditDistance').textContent=actual?fmt(molleDistance(actual))+' km':'–';
+  $('molleEditMessage').textContent=actual?'Endringene gjelder bare denne økten.':'Kontroller hastighet, stigning og tid (sekunder 0–59).';
+  $('mollePause').disabled=molleBusy||!actual;$('molleFinish').disabled=molleBusy||!actual||!seconds;
+ }
+ c.querySelectorAll('[data-molle-edit]').forEach(el=>el.oninput=()=>{fields[+el.dataset.molleEdit][el.dataset.key]=el.value;preview()});
+ $('molleHistory').onclick=()=>{molleView='history';renderMolle()};
+ $('mollePause').onclick=()=>{const actual=molleEditValidate(fields);if(!actual)return;if(document.activeElement instanceof HTMLElement)document.activeElement.blur();const now=Date.now();molleAction(async()=>{const next={...d,segments:molleResumeSegments(d,actual),elapsedSeconds:molleTotal(actual),runningSince:new Date(now).toISOString(),stoppedAt:null};delete next.id;await setDoc(ref(molleDraftId),next);molleReplace(molleDraftId,next);molleStoppedEdit=null})};
+ $('molleFinish').onclick=()=>{const actual=molleEditValidate(fields);if(!actual||!molleTotal(actual))return;if(document.activeElement instanceof HTMLElement)document.activeElement.blur();const data=molleRecord(d,Date.now(),actual);molleAction(async()=>{const batch=writeBatch(db);batch.set(ref(d.sessionId),data);batch.delete(ref(molleDraftId));await batch.commit();rows=rows.filter(x=>x.id!==molleDraftId&&x.id!==d.sessionId);molleReplace(d.sessionId,data);summary();molleLocal=null;molleStoppedEdit=null;molleView='history';window.scrollTo(0,0)})};
+ $('molleCancel').onclick=()=>{if(confirm('Avbryte økten uten å lagre?'))molleAction(async()=>{await deleteDoc(ref(molleDraftId));rows=rows.filter(x=>x.id!==molleDraftId);molleLocal=null;molleStoppedEdit=null})};
+ preview()
+}
 function renderMolle(){
  void strengthWakeSync();$('heading').textContent='🏃 Mølle';const c=$('content'),d=molleDraft();
  const error=molleError?'<p class="error" role="status">'+esc(molleError)+'</p>':'';
@@ -1064,6 +1111,7 @@ function renderMolle(){
   c.innerHTML='<button class="secondary molle-wide" id="molleBack">← Til mølleøkten</button><section><h3>Treningslogg</h3>'+error+(molleLog().map(x=>'<details class="entry molle-log"><summary><strong>'+esc(x.date)+'</strong><span>'+molleDuration(x.seconds??num(x.minutes)*60)+' · '+fmt(x.km)+' km</span></summary><p class="muted">Beregnet distanse</p>'+(x.treadmillSegments||[]).map(molleStageDetail).join('')+'<button type="button" class="secondary molle-wide" data-molle-delete="'+esc(x.id)+'">Slett økt</button></details>').join('')||'<p class="muted">Ingen lagrede mølleøkter.</p>')+'</section>';
   $('molleBack').onclick=()=>{molleView='plan';renderMolle()};c.querySelectorAll('[data-molle-delete]').forEach(b=>b.onclick=()=>{if(confirm('Slette denne økten fra treningsloggen?'))molleAction(async()=>{await deleteDoc(ref(b.dataset.molleDelete));rows=rows.filter(x=>x.id!==b.dataset.molleDelete);summary()})});return
  }
+ if(d&&!d.runningSince){renderMolleStopped(d,c,error);return}
  if(d){
   c.innerHTML='<section class="molle-active"><div class="dash-line"><strong id="molleCurrentStage">Pågående økt</strong><button id="molleHistory" class="secondary">📋 Logg</button></div><div id="molleClock" class="molle-clock">00:00:00</div><progress id="molleProgress" class="molle-progress" value="0" max="'+Math.max(1,molleTotal(d.segments))+'"></progress><div class="strength-metrics molle-metrics"><div>Hastighet<strong id="molleSpeed">–</strong></div><div>Stigning<strong id="molleIncline">–</strong></div><div>Tid igjen<strong id="molleRemaining">–</strong></div></div><p class="muted">Still inn møllen selv.</p><button id="mollePause" class="strength-wide '+(d.runningSince?'':'secondary')+'">'+(d.runningSince?'■ Stopp':'▶ Fortsett')+'</button><button id="molleFinish" class="strength-wide">✓ Lagre og avslutt økt</button>'+error+'</section><section><h3>Etapper</h3>'+d.segments.map((x,i)=>'<div data-molle-stage="'+i+'" class="molle-stage"><strong>Etappe '+(i+1)+'</strong><p>'+fmt(x.speed)+' km/t · '+fmt(x.incline)+' % · '+(x.seconds==null?'Åpen tid':molleDuration(x.seconds))+'</p></div>').join('')+'<button id="molleCancel" class="secondary molle-wide">Avbryt økt</button></section>';
   $('molleHistory').onclick=()=>{molleView='history';renderMolle()};
@@ -1403,7 +1451,9 @@ function resumeFormHasChanges(){
  });
 }
 function resumeMollePlanHasChanges(){
- if(active!=='molle'||molleDraft()||!molleLocal)return false;
+ if(active!=='molle')return false;
+ const draft=molleDraft();if(draft)return !draft.runningSince&&molleStoppedEdit?.key===molleEditKey(draft)&&JSON.stringify(molleStoppedEdit.fields)!==JSON.stringify(molleEditSeed(draft));
+ if(!molleLocal)return false;
  const saved=molleSavedPlan();
  const original=mollePlanLocal(saved);
  return JSON.stringify(original)!==JSON.stringify(molleLocal);
